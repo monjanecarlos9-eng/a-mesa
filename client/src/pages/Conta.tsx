@@ -10,21 +10,36 @@ import { Rodape } from '../components/Rodape';
 /** Moldura comum às páginas de conta (login, registo, recuperação). */
 export function CartaoConta({ titulo, subtitulo, children }: { titulo: string; subtitulo?: string; children: ReactNode }) {
   return (
-    <div className="flex min-h-screen items-center justify-center p-4">
-      <div className="absolute right-3 top-3">
-        <BotaoTema />
-      </div>
-      <div className="cartao w-full max-w-sm p-6">
-        <div className="mb-6 flex justify-center">
-          <Link to="/" aria-label="Início">
-            <Logo />
-          </Link>
+    <div className="min-h-screen lg:grid lg:grid-cols-[1fr_1.1fr]">
+      {/* Painel da marca (só em ecrãs largos) */}
+      <aside className="fundo-tasca relative hidden overflow-hidden p-10 text-white lg:flex lg:flex-col lg:justify-between">
+        <div className="padrao-azulejo absolute inset-0" aria-hidden />
+        <Link to="/" aria-label="Início" className="relative w-fit">
+          <Logo claro />
+        </Link>
+        <div className="relative max-w-md">
+          <p className="font-display text-4xl font-semibold leading-tight tracking-tight">Cada pedido, da mesa à cozinha, sem papel.</p>
+          <p className="mt-4 text-tasca-100">Área da equipa: cozinha ao vivo, menu, mesas e vendas.</p>
         </div>
-        <h1 className="mb-1 text-center text-lg font-semibold">{titulo}</h1>
-        {subtitulo && <p className="mb-6 text-center text-sm text-stone-500">{subtitulo}</p>}
-        {children}
-      </div>
-      <Rodape className="absolute inset-x-0 bottom-0" />
+        <p className="relative text-sm text-tasca-200">🔒 Ligação protegida · sessões verificadas em cada pedido</p>
+      </aside>
+
+      <main className="relative flex min-h-screen flex-col items-center justify-center px-4 pb-20 pt-16">
+        <div className="absolute right-3 top-3">
+          <BotaoTema />
+        </div>
+        <div className="animar-entrada w-full max-w-sm">
+          <div className="mb-8 flex justify-center lg:hidden">
+            <Link to="/" aria-label="Início">
+              <Logo />
+            </Link>
+          </div>
+          <h1 className="text-center font-display text-3xl font-semibold tracking-tight">{titulo}</h1>
+          {subtitulo && <p className="mt-1.5 text-center text-sm text-stone-500 dark:text-stone-400">{subtitulo}</p>}
+          <div className="cartao mt-7 p-6">{children}</div>
+        </div>
+        <Rodape className="absolute inset-x-0 bottom-0" />
+      </main>
     </div>
   );
 }

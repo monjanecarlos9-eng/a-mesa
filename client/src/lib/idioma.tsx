@@ -43,6 +43,16 @@ const TEXTOS = {
   leiaQr: { pt: 'Leia o QR code que está na sua mesa para ver o menu e fazer o pedido.', en: 'Scan the QR code on your table to see the menu and order.' },
   verComoConvidado: { pt: '👀 Ver o menu como convidado', en: '👀 Browse the menu as a guest' },
   souEquipa: { pt: 'Sou da equipa', en: 'Staff login' },
+  heroEtiqueta: { pt: 'Pedidos por QR code', en: 'QR code ordering' },
+  heroTitulo: { pt: 'Da mesa à cozinha, num toque.', en: 'From table to kitchen, in a tap.' },
+  heroMenu: { pt: 'Escolha, peça e acompanhe o seu pedido ao vivo.', en: 'Choose, order and follow your order live.' },
+  comoFunciona: { pt: 'Como funciona', en: 'How it works' },
+  passo1Titulo: { pt: 'Leia o QR code', en: 'Scan the QR code' },
+  passo1Texto: { pt: 'Cada mesa tem o seu. O menu abre no telemóvel, sem instalar nada.', en: 'Each table has its own. The menu opens on your phone — no app needed.' },
+  passo2Titulo: { pt: 'Escolha e peça', en: 'Choose and order' },
+  passo2Texto: { pt: 'Filtros de dieta e alergénios, notas para a cozinha, em português ou inglês.', en: 'Diet and allergen filters, notes for the kitchen, in Portuguese or English.' },
+  passo3Titulo: { pt: 'Acompanhe ao vivo', en: 'Follow it live' },
+  passo3Texto: { pt: 'A cozinha recebe o pedido na hora, e vê cada passo até chegar à mesa.', en: 'The kitchen gets your order instantly — see every step until it reaches your table.' },
   osSeusPedidos: { pt: 'Os seus pedidos', en: 'Your orders' },
   aoVivo: { pt: 'Ao vivo', en: 'Live' },
   aReligar: { pt: 'A religar…', en: 'Reconnecting…' },
@@ -136,13 +146,14 @@ export function useIdioma() {
   return c;
 }
 
-export function BotaoIdioma() {
+/** "claro" = para pôr sobre o fundo terracota. */
+export function BotaoIdioma({ claro = false }: { claro?: boolean }) {
   const { idioma, alternar } = useIdioma();
   return (
     <button
       type="button"
       onClick={alternar}
-      className="rounded-full px-2 py-1.5 text-sm font-bold hover:bg-stone-200 dark:hover:bg-stone-800"
+      className={`rounded-full px-2.5 py-1.5 text-sm font-bold transition ${claro ? 'text-white hover:bg-white/15' : 'hover:bg-stone-200 dark:hover:bg-stone-800'}`}
       aria-label={idioma === 'pt' ? 'Switch to English' : 'Mudar para português'}
       title={idioma === 'pt' ? 'English' : 'Português'}
     >

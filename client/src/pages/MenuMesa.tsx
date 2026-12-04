@@ -219,6 +219,17 @@ export default function MenuMesa({ convidado = false }: { convidado?: boolean })
       </header>
 
       <main className="mx-auto max-w-3xl px-4">
+        <section className="fundo-tasca relative mt-4 overflow-hidden rounded-3xl px-5 py-6 text-white shadow-lg shadow-tasca-900/20">
+          <div className="padrao-azulejo absolute inset-0" aria-hidden />
+          <div className="relative">
+            <p className="text-xs font-semibold uppercase tracking-widest text-tasca-100">
+              {mesa ? `${t('mesa')} ${mesa.numero}` : t('convidado')}
+            </p>
+            <h1 className="mt-1 font-display text-3xl font-semibold tracking-tight">Tasca do Zé</h1>
+            <p className="mt-1 text-sm text-tasca-100">{t('heroMenu')}</p>
+          </div>
+        </section>
+
         {convidado && (
           <div className="my-4 rounded-2xl border border-tasca-200 bg-tasca-50 p-4 text-sm dark:border-tasca-900 dark:bg-tasca-900/30">
             <p className="font-semibold">{t('avisoConvidado')}</p>
@@ -250,14 +261,17 @@ export default function MenuMesa({ convidado = false }: { convidado?: boolean })
 
         {menuFiltrado.map((c) => (
           <section key={c.id} id={`categoria-${c.id}`} className="scroll-mt-40 pt-4">
-            <h2 className="mb-3 font-display text-2xl font-bold text-tasca-800 dark:text-tasca-300">{traduzir(c.nome, c.nomeEn)}</h2>
+            <h2 className="mb-3 flex items-center gap-3 font-display text-2xl font-semibold tracking-tight text-tasca-800 dark:text-tasca-300">
+              {traduzir(c.nome, c.nomeEn)}
+              <span className="h-px flex-1 bg-linear-to-r from-tasca-200 to-transparent dark:from-tasca-900" aria-hidden />
+            </h2>
             <ul className="grid gap-3">
               {c.pratos.map((p) => (
                 <li key={p.id}>
                   <button
                     disabled={!p.disponivel}
                     onClick={() => setPratoAberto(p)}
-                    className="cartao flex w-full items-stretch gap-3 overflow-hidden p-0 text-left transition hover:border-tasca-300 disabled:cursor-not-allowed disabled:opacity-55"
+                    className="cartao flex w-full items-stretch gap-3 overflow-hidden p-0 text-left transition duration-200 hover:-translate-y-0.5 hover:border-tasca-300 hover:shadow-[0_14px_34px_-18px_rgb(101_42_27/0.35)] disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-55"
                   >
                     <div className="min-w-0 flex-1 p-3.5">
                       <div className="flex items-start gap-2">
