@@ -10,6 +10,7 @@ const LIGACOES = [
   { para: '/admin/mesas', rotulo: 'Mesas e QR' },
   { para: '/admin/estatisticas', rotulo: 'Vendas' },
   { para: '/admin/equipa', rotulo: 'Equipa' },
+  { para: '/contas', rotulo: 'Contas ↗' },
   { para: '/cozinha', rotulo: 'Cozinha ↗' },
 ];
 

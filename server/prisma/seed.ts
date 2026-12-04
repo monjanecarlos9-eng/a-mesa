@@ -133,12 +133,17 @@ async function main() {
         });
         const total = itens.reduce((s, i) => s.plus(i.precoUnitario.times(i.quantidade)), new Prisma.Decimal(0));
 
+        // Conta fechada cerca de uma hora depois, paga ao balcão (para não ficar nenhuma conta antiga aberta)
+        const fechadoEm = new Date(criadoEm.getTime() + (40 + Math.floor(Math.random() * 50)) * 60_000);
         await prisma.pedido.create({
           data: {
             mesaId: aleatorio(mesas).id,
             estado: EstadoPedido.entregue,
             criadoEm,
             total,
+            metodoPagamento: aleatorio(['dinheiro', 'cartao', 'mbway'] as const),
+            pagoEm: fechadoEm,
+            fechadoEm,
             itens: { create: itens },
           },
         });

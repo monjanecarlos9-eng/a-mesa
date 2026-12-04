@@ -50,9 +50,27 @@ export interface Pedido {
   estado: Estado;
   total: number;
   criadoEm: string;
-  metodoPagamento: 'mbway' | 'cartao' | null;
+  metodoPagamento: MetodoPagamento | null;
   pagoEm: string | null;
+  /** true = pago pelo cliente no telemóvel; false = pago ao fechar a conta. */
+  pagoOnline: boolean;
+  /** Conta da mesa já fechada. */
+  fechadoEm: string | null;
   itens: ItemPedido[];
+}
+
+export type MetodoPagamento = 'mbway' | 'cartao' | 'dinheiro';
+
+/** Conta de uma mesa: os pedidos ainda não fechados de todos os telemóveis dessa mesa. */
+export interface ContaMesa {
+  mesa: { id: number; numero: number };
+  contaPedidaEm: string | null;
+  pedidos: Pedido[];
+  total: number;
+  pago: number;
+  emFalta: number;
+  porEntregar: number;
+  desde: string | null;
 }
 
 export interface Utilizador {

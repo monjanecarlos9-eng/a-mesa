@@ -103,13 +103,14 @@ pedidosRouter.post('/:id/pagar', limites.pedidos, async (req, res) => {
     .strict() // rejeita campos extra (ex.: alguém a tentar enviar dados de cartão)
     .parse(req.body);
   const id = idDe(req.params.id);
-  const existente = await prisma.pedido.findFirst({ where: { id, mesa: { qrToken: token } }, select: { pagoEm: true } });
+  const existente = await prisma.pedido.findFirst({ where: { id, mesa: { qrToken: token } }, select: { pagoEm: true, fechadoEm: true } });
   if (!existente) throw new HttpError(404, 'Pedido não encontrado.');
   if (existente.pagoEm) throw new HttpError(409, 'Este pedido já está pago.');
+  if (existente.fechadoEm) throw new HttpError(409, 'A conta desta mesa já foi fechada.');
 
   const pedido = await prisma.pedido.update({
     where: { id },
-    data: { metodoPagamento: metodo, pagoEm: new Date() },
+    data: { metodoPagamento: metodo, pagoEm: new Date(), pagoOnline: true },
     include: incluirPedido,
   });
   const resposta = serializarPedido(pedido);

@@ -72,7 +72,7 @@ Content-Type: application/json
 { "atual": "admin123", "nova": "admin123" }
 
 ### Logout — este token deixa de ser aceite (as outras sessões continuam)
-# (Fica no fim para não estragar os pedidos abaixo; ver a secção 8.)
+# (Fica no fim para não estragar os pedidos abaixo; ver a secção 9.)
 
 
 ############################################################################
@@ -285,7 +285,36 @@ Authorization: Bearer {{token}}
 
 
 ############################################################################
-# 8. TERMINAR SESSÃO
+# 8. CONTA DA MESA
+############################################################################
+
+### Cliente: conta da mesa (pedidos ainda não fechados de todos os telemóveis da mesa)
+# Devolve { mesa, contaPedidaEm, pedidos, total, pago, emFalta, porEntregar, desde }
+GET {{base}}/mesas/{{mesaToken}}/conta
+
+### Cliente: pedir a conta → a equipa recebe "conta_pedida" (409 se ainda não houver pedidos)
+POST {{base}}/mesas/{{mesaToken}}/pedir-conta
+
+### Equipa: mesas com conta aberta (as que pediram a conta aparecem primeiro)
+GET {{base}}/contas
+Authorization: Bearer {{token}}
+
+### Equipa: detalhe da conta de uma mesa (id da mesa, não o token)
+GET {{base}}/contas/1
+Authorization: Bearer {{token}}
+
+### Equipa: fechar a conta — metodo: dinheiro | cartao | mbway
+# O que falta pagar fica pago com este método; todos os pedidos ficam fechados e a mesa fica livre.
+# 409 se ainda houver pedidos por entregar ou se não houver conta aberta. → "conta_fechada"
+POST {{base}}/contas/1/fechar
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "metodo": "dinheiro" }
+
+
+############################################################################
+# 9. TERMINAR SESSÃO
 ############################################################################
 
 ### Logout — 204; a seguir, o mesmo token passa a dar 401

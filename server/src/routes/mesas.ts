@@ -6,6 +6,7 @@ import { HttpError, idDe } from '../erros';
 import { soAdmin } from '../middleware/auth';
 import { obterIo } from '../socket';
 import { limites } from '../seguranca';
+import { contaAberta, resumoConta } from '../contas';
 
 export const mesasRouter = Router();
 
@@ -44,6 +45,40 @@ mesasRouter.post('/:token/chamar', limites.chamar, async (req, res) => {
   ultimaChamada.set(mesa.id, agora);
   obterIo().to('equipa').emit('chamar_empregado', { mesa, em: new Date(agora).toISOString() });
   res.json({ ok: true });
+});
+
+/** Conta da mesa: os pedidos ainda não fechados de TODOS os telemóveis desta mesa. */
+mesasRouter.get('/:token/conta', async (req, res) => {
+  const mesa = await prisma.mesa.findUnique({
+    where: { qrToken: String(req.params.token) },
+    select: { id: true, numero: true, contaPedidaEm: true },
+  });
+  if (!mesa) throw new HttpError(404, 'Mesa não encontrada.');
+  res.json(await resumoConta(mesa));
+});
+
+/** Botão "Pedir a conta": avisa a equipa. Só faz sentido se a mesa tiver pedidos por fechar. */
+mesasRouter.post('/:token/pedir-conta', limites.chamar, async (req, res) => {
+  const mesa = await prisma.mesa.findUnique({
+    where: { qrToken: String(req.params.token) },
+    select: { id: true, numero: true, contaPedidaEm: true },
+  });
+  if (!mesa) throw new HttpError(404, 'Mesa não encontrada.');
+  if ((await prisma.pedido.count({ where: contaAberta(mesa.id) })) === 0) {
+    throw new HttpError(409, 'Ainda não há pedidos nesta mesa.');
+  }
+  if (mesa.contaPedidaEm) {
+    res.json({ ok: true, repetido: true, contaPedidaEm: mesa.contaPedidaEm.toISOString() });
+    return;
+  }
+  const atualizada = await prisma.mesa.update({
+    where: { id: mesa.id },
+    data: { contaPedidaEm: new Date() },
+    select: { id: true, numero: true, contaPedidaEm: true },
+  });
+  const em = atualizada.contaPedidaEm!.toISOString();
+  obterIo().to('equipa').emit('conta_pedida', { mesa: { id: mesa.id, numero: mesa.numero }, em });
+  res.json({ ok: true, contaPedidaEm: em });
 });
 
 // ---------- Administração ----------

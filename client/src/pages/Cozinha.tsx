@@ -74,6 +74,10 @@ export default function Cozinha() {
       if (somRef.current) tocarAviso();
     });
     socket.on('estado_atualizado', (p: Pedido) => setPedidos((lista) => lista.map((x) => (x.id === p.id ? p : x))));
+    socket.on('conta_pedida', (c: Chamada) => {
+      mostrar(`🧾 A mesa ${c.mesa.numero} pediu a conta`, 'info', 8000);
+      if (somRef.current) tocarAviso([523, 659, 784]);
+    });
     socket.on('chamar_empregado', (c: Chamada) => {
       setChamadas((lista) => [...lista.filter((x) => x.mesa.id !== c.mesa.id), c]);
       if (somRef.current) tocarAviso([660, 660, 660]);
@@ -81,7 +85,7 @@ export default function Cozinha() {
     return () => {
       socket.disconnect();
     };
-  }, [token, carregar]);
+  }, [token, carregar, mostrar]);
 
   // Atualiza o "há X min" a cada 30 s
   useEffect(() => {
@@ -122,6 +126,9 @@ export default function Cozinha() {
             <button onClick={alternarSom} className={somAtivo ? 'botao-secundario py-1.5!' : 'botao-primario animate-pulse py-1.5!'}>
               {somAtivo ? '🔔 Som ligado' : '🔕 Ativar som'}
             </button>
+            <Link to="/contas" className="botao-secundario py-1.5!">
+              🧾 Contas
+            </Link>
             {utilizador?.papel === 'admin' && (
               <Link to="/admin/pratos" className="botao-secundario py-1.5!">
                 Admin

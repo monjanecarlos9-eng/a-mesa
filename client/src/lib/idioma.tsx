@@ -84,6 +84,19 @@ const TEXTOS = {
   pagarValor: { pt: 'Pagar', en: 'Pay' },
   pagamentoConcluido: { pt: 'Pagamento concluído. Obrigado!', en: 'Payment complete. Thank you!' },
   cartao: { pt: 'Cartão', en: 'Card' },
+  dinheiro: { pt: 'Dinheiro', en: 'Cash' },
+  contaDaMesa: { pt: 'Conta da mesa', en: 'Table bill' },
+  contaDaMesaAjuda: { pt: 'Todos os pedidos desta mesa, de todos os telemóveis.', en: 'Every order at this table, from every phone.' },
+  jaPago: { pt: 'Já pago', en: 'Already paid' },
+  emFalta: { pt: 'Em falta', en: 'Left to pay' },
+  pedirConta: { pt: '🧾 Pedir a conta', en: '🧾 Ask for the bill' },
+  contaPedida: { pt: '🧾 Conta pedida. Um empregado vem já à sua mesa.', en: '🧾 Bill requested. A waiter is on the way.' },
+  dividirConta: { pt: 'Dividir a conta', en: 'Split the bill' },
+  pessoas: { pt: 'pessoas', en: 'people' },
+  pessoa: { pt: 'pessoa', en: 'person' },
+  cadaPessoa: { pt: 'cada', en: 'each' },
+  contaFechada: { pt: 'Conta fechada. Obrigado pela visita! 👋', en: 'Bill closed. Thanks for visiting! 👋' },
+  contaPaga: { pt: 'Está tudo pago. Obrigado!', en: 'Everything is paid. Thank you!' },
 } as const;
 
 export type ChaveTexto = keyof typeof TEXTOS;

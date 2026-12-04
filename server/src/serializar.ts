@@ -51,6 +51,8 @@ export function serializarPedido(p: PedidoCompleto) {
     criadoEm: p.criadoEm.toISOString(),
     metodoPagamento: p.metodoPagamento,
     pagoEm: p.pagoEm?.toISOString() ?? null,
+    pagoOnline: p.pagoOnline,
+    fechadoEm: p.fechadoEm?.toISOString() ?? null,
     itens: p.itens.map((i) => ({
       id: i.id,
       pratoId: i.pratoId,

@@ -17,6 +17,7 @@ import { categoriasRouter } from './routes/categorias';
 import { estatisticasRouter } from './routes/estatisticas';
 import { utilizadoresRouter } from './routes/utilizadores';
 import { uploadRouter, PASTA_UPLOADS } from './routes/upload';
+import { contasRouter } from './routes/contas';
 
 // Em desenvolvimento aceita qualquer origem (para testar pelo telemóvel na rede local).
 const origens: string[] | boolean = env.ORIGENS.length ? env.ORIGENS : true;
@@ -49,6 +50,7 @@ app.use('/api/categorias', categoriasRouter);
 app.use('/api/estatisticas', estatisticasRouter);
 app.use('/api/utilizadores', utilizadoresRouter);
 app.use('/api/upload', uploadRouter);
+app.use('/api/contas', contasRouter);
 app.use('/api', (_req, res) => {
   res.status(404).json({ erro: 'Rota não encontrada' });
 });

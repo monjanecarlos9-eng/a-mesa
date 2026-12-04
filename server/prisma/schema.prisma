@@ -15,6 +15,7 @@ enum Papel {
 enum MetodoPagamento {
   mbway
   cartao
+  dinheiro
 }
 
 enum EstadoPedido {
@@ -100,6 +101,8 @@ model Mesa {
   id      Int      @id @default(autoincrement())
   numero  Int      @unique
   qrToken String   @unique @map("qr_token")
+  /// Quando o cliente carregou em "Pedir a conta" (limpa-se ao fechar a conta).
+  contaPedidaEm DateTime? @map("conta_pedida_em")
   pedidos Pedido[]
 
   @@map("mesas")
@@ -115,9 +118,14 @@ model Pedido {
   /// Pagamento simulado: só se guarda o método e a hora. Nunca dados de cartão.
   metodoPagamento MetodoPagamento? @map("metodo_pagamento")
   pagoEm          DateTime?        @map("pago_em")
+  /// true = pago pelo cliente no telemóvel; false = pago ao fechar a conta (balcão/empregado).
+  pagoOnline      Boolean          @default(false) @map("pago_online")
+  /// Conta da mesa fechada: o pedido deixa de contar para a conta aberta dessa mesa.
+  fechadoEm       DateTime?        @map("fechado_em")
   itens           ItemPedido[]
 
   @@index([estado])
+  @@index([mesaId, fechadoEm])
   @@index([criadoEm])
   @@map("pedidos")
 }

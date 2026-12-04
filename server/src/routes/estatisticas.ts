@@ -22,7 +22,7 @@ estatisticasRouter.get('/', async (_req, res) => {
 
   const [resumoHoje, pagoHoje, emCurso, ultimos, topPratos] = await Promise.all([
     prisma.pedido.aggregate({ where: { criadoEm: { gte: hoje } }, _sum: { total: true }, _count: true }),
-    prisma.pedido.aggregate({ where: { pagoEm: { gte: hoje } }, _sum: { total: true }, _count: true }),
+    prisma.pedido.aggregate({ where: { pagoEm: { gte: hoje }, pagoOnline: true }, _sum: { total: true }, _count: true }),
     prisma.pedido.count({ where: { estado: { in: ['pendente', 'em_preparacao', 'pronto'] } } }),
     prisma.pedido.findMany({ where: { criadoEm: { gte: seteDias } }, select: { criadoEm: true, total: true } }),
     prisma.$queryRaw<{ id: number; nome: string; quantidade: number; receita: number }[]>`

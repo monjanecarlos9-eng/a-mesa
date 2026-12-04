@@ -1,11 +1,12 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { Link, useParams } from 'react-router';
 import { api, mensagemErro } from '../lib/api';
 import { criarSocket } from '../lib/socket';
 import { formatarHora, formatarPreco } from '../lib/formatar';
 import { pedidosLocais } from '../lib/mesaLocal';
 import { BotaoIdioma, useIdioma, type ChaveTexto } from '../lib/idioma';
-import { ESTADOS, indiceEstado, type Pedido } from '../tipos';
+import { ESTADOS, indiceEstado, type ContaMesa, type MetodoPagamento, type Pedido } from '../tipos';
+import { agruparPartes, dividirConta } from '../lib/conta';
 import { Logo } from '../components/Logo';
 import { BotaoTema } from '../components/BotaoTema';
 import { Modal } from '../components/Modal';
@@ -22,6 +23,13 @@ export default function EstadoPedido() {
   const [aCarregar, setACarregar] = useState(true);
   const [ligado, setLigado] = useState(true);
   const [aPagar, setAPagar] = useState<Pedido | null>(null);
+  const [conta, setConta] = useState<ContaMesa | null>(null);
+
+  const carregarConta = useCallback(() => {
+    api<ContaMesa>(`/mesas/${encodeURIComponent(token)}/conta`)
+      .then(setConta)
+      .catch(() => {});
+  }, [token]);
 
   useEffect(() => {
     const ids = pedidosLocais.ler(token);
@@ -37,16 +45,24 @@ export default function EstadoPedido() {
       setLigado(true);
       ids.forEach((pedidoId) => socket.emit('seguir_pedido', { pedidoId, token }));
       carregar(); // ao (re)ligar, sincroniza o que possa ter mudado entretanto
+      carregarConta();
     });
     socket.on('disconnect', () => setLigado(false));
     socket.on('estado_atualizado', (p: Pedido) => {
       setPedidos((lista) => lista.map((x) => (x.id === p.id ? p : x)));
       if (p.estado === 'pronto' && 'vibrate' in navigator) navigator.vibrate?.([200, 100, 200]);
+      carregarConta();
     });
+    // Os pedidos feitos noutros telemóveis da mesma mesa também entram na conta
+    const intervalo = setInterval(carregarConta, 30_000);
     return () => {
       socket.disconnect();
+      clearInterval(intervalo);
     };
-  }, [token]);
+  }, [token, carregarConta]);
+
+  const nomeMetodo = (m: MetodoPagamento | null) => (m === 'mbway' ? 'MB WAY' : m === 'dinheiro' ? t('dinheiro') : t('cartao'));
+  const contaFoiFechada = (!conta || conta.pedidos.length === 0) && pedidos.some((p) => p.fechadoEm);
 
   return (
     <div className="min-h-screen pb-10">
@@ -111,18 +127,25 @@ export default function EstadoPedido() {
                   </span>
                   {p.pagoEm ? (
                     <span className="rounded-full bg-emerald-100 px-3 py-1 text-sm font-semibold text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200">
-                      {t('pago')} · {p.metodoPagamento === 'mbway' ? 'MB WAY' : t('cartao')}
+                      {t('pago')} · {nomeMetodo(p.metodoPagamento)}
                     </span>
                   ) : (
-                    <button className="botao-primario py-2!" onClick={() => setAPagar(p)}>
-                      {t('pagar')}
-                    </button>
+                    !p.fechadoEm && (
+                      <button className="botao-primario py-2!" onClick={() => setAPagar(p)}>
+                        {t('pagar')}
+                      </button>
+                    )
                   )}
                 </div>
               </article>
             );
           })}
         </div>
+
+        {conta && conta.pedidos.length > 0 && <ContaDaMesa conta={conta} token={token} aoMudar={carregarConta} />}
+        {contaFoiFechada && (
+          <p className="cartao mt-6 p-5 text-center font-semibold text-emerald-700 dark:text-emerald-300">{t('contaFechada')}</p>
+        )}
 
         <Link to={`/mesa/${token}`} className="botao-secundario mt-6 w-full py-3.5! text-base">
           {t('voltarMenu')}
@@ -138,11 +161,113 @@ export default function EstadoPedido() {
             aoPagar={(p) => {
               setPedidos((l) => l.map((x) => (x.id === p.id ? p : x)));
               setAPagar(null);
+              carregarConta();
             }}
           />
         )}
       </Modal>
     </div>
+  );
+}
+
+// ---------- Conta da mesa ----------
+
+/** Total da mesa (todos os telemóveis), "Pedir a conta" e dividir a conta entre várias pessoas. */
+function ContaDaMesa({ conta, token, aoMudar }: { conta: ContaMesa; token: string; aoMudar: () => void }) {
+  const { t } = useIdioma();
+  const [pessoas, setPessoas] = useState(2);
+  const [aPedir, setAPedir] = useState(false);
+  const [erro, setErro] = useState<string | null>(null);
+  const aDividir = conta.emFalta > 0 ? conta.emFalta : conta.total;
+  const partes = agruparPartes(dividirConta(aDividir, pessoas));
+
+  async function pedirConta() {
+    setErro(null);
+    setAPedir(true);
+    try {
+      await api(`/mesas/${encodeURIComponent(token)}/pedir-conta`, { method: 'POST' });
+      aoMudar();
+    } catch (e) {
+      setErro(mensagemErro(e));
+    } finally {
+      setAPedir(false);
+    }
+  }
+
+  return (
+    <section className="cartao mt-6 overflow-hidden" aria-labelledby="titulo-conta">
+      <div className="fundo-tasca relative px-5 py-4 text-white">
+        <div className="padrao-azulejo absolute inset-0" aria-hidden />
+        <div className="relative flex items-end justify-between gap-3">
+          <div>
+            <h2 id="titulo-conta" className="font-display text-xl font-semibold">
+              🧾 {t('contaDaMesa')} · {t('mesa')} {conta.mesa.numero}
+            </h2>
+            <p className="text-xs text-tasca-100">{t('contaDaMesaAjuda')}</p>
+          </div>
+        </div>
+      </div>
+
+      <div className="p-5">
+        <dl className="space-y-1.5 text-sm">
+          <div className="flex justify-between">
+            <dt className="text-stone-500">{t('total')}</dt>
+            <dd className="tabular-nums">{formatarPreco(conta.total)}</dd>
+          </div>
+          {conta.pago > 0 && (
+            <div className="flex justify-between text-emerald-700 dark:text-emerald-300">
+              <dt>{t('jaPago')}</dt>
+              <dd className="tabular-nums">− {formatarPreco(conta.pago)}</dd>
+            </div>
+          )}
+          <div className="flex justify-between border-t border-stone-200 pt-2 text-lg font-bold dark:border-stone-800">
+            <dt>{t('emFalta')}</dt>
+            <dd className="tabular-nums">{formatarPreco(conta.emFalta)}</dd>
+          </div>
+        </dl>
+
+        {conta.emFalta === 0 ? (
+          <p className="mt-4 rounded-xl bg-emerald-50 p-3 text-center text-sm font-semibold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200">{t('contaPaga')}</p>
+        ) : (
+          <>
+            <div className="mt-5 rounded-2xl bg-stone-100 p-4 dark:bg-stone-800/60">
+              <div className="flex items-center justify-between gap-3">
+                <span className="text-sm font-semibold">{t('dividirConta')}</span>
+                <div className="flex items-center gap-1 rounded-full bg-white ring-1 ring-stone-200 dark:bg-stone-900 dark:ring-stone-700">
+                  <button onClick={() => setPessoas((n) => Math.max(1, n - 1))} disabled={pessoas <= 1} className="h-9 w-9 rounded-full text-lg font-bold disabled:opacity-30" aria-label="−1">
+                    −
+                  </button>
+                  <span className="min-w-20 text-center text-sm font-semibold tabular-nums" aria-live="polite">
+                    {pessoas} {pessoas === 1 ? t('pessoa') : t('pessoas')}
+                  </span>
+                  <button onClick={() => setPessoas((n) => Math.min(20, n + 1))} disabled={pessoas >= 20} className="h-9 w-9 rounded-full text-lg font-bold disabled:opacity-30" aria-label="+1">
+                    +
+                  </button>
+                </div>
+              </div>
+              <p className="mt-3 text-center text-2xl font-bold tabular-nums text-tasca-700 dark:text-tasca-300">
+                {partes.map((g) => (
+                  <span key={g.valor} className="block">
+                    {partes.length > 1 && <span className="text-sm font-semibold text-stone-500">{g.vezes} × </span>}
+                    {formatarPreco(g.valor)}
+                    {partes.length === 1 && pessoas > 1 && <span className="text-sm font-semibold text-stone-500"> {t('cadaPessoa')}</span>}
+                  </span>
+                ))}
+              </p>
+            </div>
+
+            {conta.contaPedidaEm ? (
+              <p className="mt-4 rounded-xl bg-amber-50 p-3 text-center text-sm font-semibold text-amber-900 dark:bg-amber-950 dark:text-amber-200">{t('contaPedida')}</p>
+            ) : (
+              <button onClick={pedirConta} disabled={aPedir} className="botao-primario mt-4 w-full py-3.5! text-base">
+                {t('pedirConta')}
+              </button>
+            )}
+            {erro && <p className="mt-2 text-center text-sm text-red-600">{erro}</p>}
+          </>
+        )}
+      </div>
+    </section>
   );
 }
 

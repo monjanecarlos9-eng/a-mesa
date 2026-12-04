@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/monjanecarlos9-eng/a-mesa/actions/workflows/ci.yml"><img src="https://github.com/monjanecarlos9-eng/a-mesa/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <img src="https://img.shields.io/badge/testes-111%20a%20passar-2ea44f?style=flat-square" alt="111 testes">
+  <img src="https://img.shields.io/badge/testes-139%20a%20passar-2ea44f?style=flat-square" alt="139 testes">
   <img src="https://img.shields.io/badge/npm%20audit-0%20vulnerabilidades-2ea44f?style=flat-square" alt="0 vulnerabilidades">
   <img src="https://img.shields.io/badge/idiomas-PT%20%7C%20EN-9a3a1d?style=flat-square" alt="PT e EN">
   <img src="https://img.shields.io/badge/licen%C3%A7a-todos%20os%20direitos%20reservados-7c311e?style=flat-square" alt="Todos os direitos reservados">
@@ -89,6 +89,7 @@ Cada pedido novo chega com **aviso sonoro**. Muda-se o estado com **um clique**,
 - **Estado do pedido ao vivo**
 - 💳 **Pagamento** com MB WAY ou cartão (simulado)
 - 🙋 Botão **"Chamar empregado"**
+- 🧾 **Conta da mesa**: vê o total da mesa toda, **pede a conta** e **divide-a** por várias pessoas
 - 🌙 **Modo escuro**
 - Também se pode **ver o menu como convidado**, sem mesa
 
@@ -100,6 +101,11 @@ Cada pedido novo chega com **aviso sonoro**. Muda-se o estado com **um clique**,
 - Aviso sonoro para pedidos novos e chamadas de empregado
 - Destaque das **observações**, dos pedidos **atrasados** e dos **já pagos**
 - Botão para recuar se houver engano
+
+### 🧾 Contas
+- Mesas com conta aberta: total, já pago no telemóvel e **em falta**
+- Destaque e aviso sonoro quando uma mesa **pede a conta**
+- **Fechar a conta** em dinheiro, cartão ou MB WAY, com talão e divisão por pessoas; a mesa fica livre para os próximos clientes
 
 ### 🛠️ Administração
 - **Menu**: categorias, pratos, fotos, preços, esgotados, alergénios
@@ -122,6 +128,10 @@ Cada pedido novo chega com **aviso sonoro**. Muda-se o estado com **um clique**,
 | ![Vendas](docs/screenshots/08-estatisticas.png) | ![Início](docs/screenshots/01-inicio.png) |
 | **Entrada da equipa** | **Modo escuro** |
 | ![Login](docs/screenshots/09-login.png) | <img src="docs/screenshots/10-menu-modo-escuro.png" alt="Menu em modo escuro" width="260"> |
+| **Contas das mesas** | **Fechar a conta** |
+| ![Contas](docs/screenshots/11-contas.png) | ![Fechar a conta](docs/screenshots/12-fechar-conta.png) |
+| **Conta da mesa no telemóvel** | |
+| <img src="docs/screenshots/13-conta-telemovel.png" alt="Conta da mesa no telemóvel" width="260"> | |
 
 </details>
 
@@ -280,6 +290,7 @@ erDiagram
         int id PK
         int numero UK
         string qr_token UK "vai no QR code"
+        datetime conta_pedida_em "pediu a conta"
     }
     PEDIDO {
         int id PK
@@ -287,8 +298,10 @@ erDiagram
         enum estado "pendente > em_preparacao > pronto > entregue"
         decimal total
         datetime criado_em
-        enum metodo_pagamento "mbway | cartao"
+        enum metodo_pagamento "mbway | cartao | dinheiro"
         datetime pago_em
+        bool pago_online "pago no telemovel"
+        datetime fechado_em "conta fechada"
     }
     ITEM_PEDIDO {
         int id PK
@@ -308,6 +321,7 @@ erDiagram
 | `20261126141621_contas_e_recuperacao` | aprovação de contas, versão de sessão, recuperação de senha |
 | `20261126142359_alergenios_idiomas_pagamento` | traduções EN, dieta, alergénios, pagamento |
 | `20261126200000_sessoes_terminadas` | logout no servidor |
+| `20261204190000_fechar_conta` | conta da mesa: pedir a conta, pagamento em dinheiro, contas fechadas |
 
 </details>
 
@@ -358,25 +372,26 @@ Pensado desde o início para resistir aos ataques mais comuns. Destaques:
 ## 🔬 Por dentro
 
 <details>
-<summary><b>🧪 Testes e CI — 111 testes automáticos</b></summary>
+<summary><b>🧪 Testes e CI — 139 testes automáticos</b></summary>
 <br>
 
 ```bash
 npm run lint            # ESLint em todo o projeto
 npm test                # todos os testes
-npm run test:backend    # 97 testes da API, contra servidores reais
-npm run test:frontend   # 14 testes do front-end (Vitest + Testing Library)
+npm run test:backend    # 120 testes da API, contra servidores reais
+npm run test:frontend   # 19 testes do front-end (Vitest + Testing Library)
 ```
 
 | Onde | O que testa |
 |---|---|
 | `testes/1-funcionalidades.test.mjs` | menu, pedidos e cozinha em tempo real, preços, pagamento, administração |
-| `testes/2-seguranca.test.mjs` | permissões, tokens forjados, login/logout, contas, uploads maliciosos, limites |
-| `testes/3-producao.test.mjs` | configuração da 1.ª conta, CORS, HTTPS, ataque distribuído a uma conta |
-| `client/src/**/*.test.ts(x)` | cliente da API, validação de pagamentos, formatação, componentes |
+| `testes/2-contas.test.mjs` | conta da mesa: pedir a conta, pagamentos no telemóvel e ao balcão, fechar a conta |
+| `testes/3-seguranca.test.mjs` | permissões, tokens forjados, login/logout, contas, uploads maliciosos, limites |
+| `testes/4-producao.test.mjs` | configuração da 1.ª conta, CORS, HTTPS, ataque distribuído a uma conta |
+| `client/src/**/*.test.ts(x)` | cliente da API, validação de pagamentos, dividir a conta, formatação, componentes |
 
 Os testes da API usam uma base de dados temporária, que é apagada no fim.
-A **CI no GitHub Actions** corre o lint, os tipos, os 111 testes, o build e um `docker compose up` real em cada push e em cada Pull Request.
+A **CI no GitHub Actions** corre o lint, os tipos, os 139 testes, o build e um `docker compose up` real em cada push e em cada Pull Request.
 
 </details>
 
@@ -398,6 +413,10 @@ Os erros vêm sempre como `{ "erro": "mensagem legível" }`, com o código HTTP 
 | POST | `/api/pedidos/:id/pagar` | público, com token da mesa | pagamento simulado |
 | PATCH | `/api/pedidos/:id/estado` | cozinha/admin | muda o estado → `estado_atualizado` |
 | CRUD | `/api/pratos` · `/api/categorias` · `/api/mesas` | admin | gestão do menu e das mesas |
+| GET | `/api/mesas/:token/conta` | público, com token da mesa | conta da mesa (todos os telemóveis) |
+| POST | `/api/mesas/:token/pedir-conta` | público, com token da mesa | pede a conta → `conta_pedida` |
+| GET | `/api/contas` | cozinha/admin | mesas com conta aberta |
+| POST | `/api/contas/:mesaId/fechar` | cozinha/admin | fecha a conta (dinheiro, cartão, MB WAY) → `conta_fechada` |
 | GET | `/api/estatisticas` · `/api/utilizadores` | admin | vendas / equipa |
 
 </details>

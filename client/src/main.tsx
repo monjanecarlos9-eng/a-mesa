@@ -16,6 +16,7 @@ import AdminPratos from './pages/AdminPratos';
 import AdminMesas from './pages/AdminMesas';
 import AdminEstatisticas from './pages/AdminEstatisticas';
 import AdminEquipa from './pages/AdminEquipa';
+import Contas from './pages/Contas';
 import { Registar, RecuperarSenha, RedefinirSenha } from './pages/Conta';
 
 createRoot(document.getElementById('root')!).render(
@@ -45,6 +46,14 @@ createRoot(document.getElementById('root')!).render(
             element={
               <RotaProtegida papeis={['cozinha', 'admin']}>
                 <Cozinha />
+              </RotaProtegida>
+            }
+          />
+          <Route
+            path="/contas"
+            element={
+              <RotaProtegida papeis={['cozinha', 'admin']}>
+                <Contas />
               </RotaProtegida>
             }
           />
