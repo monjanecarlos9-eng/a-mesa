@@ -58,7 +58,7 @@
     <td align="center" width="33%">
       <img src="docs/screenshots/04-estado-pedido-telemovel.png" alt="Estado do pedido" width="240"><br>
       <b>3. Acompanha ao vivo</b><br>
-      <sub>Do "Pendente" ao "Entregue", e pode pagar pelo telemóvel</sub>
+      <sub>Do "Pendente" ao "Entregue", e no fim pede a conta</sub>
     </td>
   </tr>
 </table>
@@ -87,7 +87,6 @@ Cada pedido novo chega com **aviso sonoro**. Muda-se o estado com **um clique**,
 - **Português / English**, com tradução própria de cada prato
 - Carrinho com **observações** por prato
 - **Estado do pedido ao vivo**
-- 💳 **Pagamento** com MB WAY ou cartão (simulado)
 - 🙋 Botão **"Chamar empregado"**
 - 🧾 **Conta da mesa**: vê o total da mesa toda, **pede a conta** e **divide-a** por várias pessoas
 - 🌙 **Modo escuro**
@@ -103,7 +102,7 @@ Cada pedido novo chega com **aviso sonoro**. Muda-se o estado com **um clique**,
 - Botão para recuar se houver engano
 
 ### 🧾 Contas
-- Mesas com conta aberta: total, já pago no telemóvel e **em falta**
+- Mesas com conta aberta: total e **em falta**
 - Destaque e aviso sonoro quando uma mesa **pede a conta**
 - **Fechar a conta** em dinheiro, cartão ou MB WAY, com talão e divisão por pessoas; a mesa fica livre para os próximos clientes
 
@@ -182,12 +181,13 @@ Abre **http://localhost:5180**.
 </details>
 
 <details>
-<summary><b>💳 Testar o pagamento</b></summary>
+<summary><b>💳 Pagamento pelo telemóvel (desligado)</b></summary>
 <br>
 
-O pagamento é **simulado**: o servidor só regista o método e a hora, e os dados do cartão nunca saem do telemóvel.
-- **Cartão:** `4242 4242 4242 4242`, uma validade futura (ex.: `12/29`) e qualquer CVV.
-- **MB WAY:** qualquer número com 9 dígitos começado por 9.
+Por agora, o cliente **paga no fim da refeição**: pede a conta no telemóvel e a equipa regista o pagamento (dinheiro, cartão ou MB WAY) ao fechar a conta.
+
+O pagamento pelo telemóvel existe, mas é **simulado** e está **desligado**: sem um processador de pagamentos real, qualquer pessoa podia marcar um pedido como pago. Enquanto estiver desligado, a API recusa-o (403).
+Para o ligar numa demonstração, define `PAGAMENTO_ONLINE=1` na API e `VITE_PAGAMENTO_ONLINE=1` no site. Para testar com cartão, usa `4242 4242 4242 4242`, uma validade futura e qualquer CVV.
 
 </details>
 
@@ -361,7 +361,7 @@ Pensado desde o início para resistir aos ataques mais comuns. Destaques:
 | Ataques sem rasto | Registo `[seguranca]` com logins falhados, bloqueios, contas e papéis alterados, sem nunca registar senhas |
 | Erros que revelam o interior | Mensagens genéricas, sem stack traces. Pedidos gigantes recebem 413. |
 | Má configuração em produção | O servidor recusa arrancar sem `JWT_SECRET` (32+ caracteres) e sem `FRONTEND_URL` |
-| Dados de cartão | Nunca são enviados ao servidor, que recusa pedidos com campos a mais |
+| Pagamentos falsos | O pagamento pelo telemóvel está desligado na API (403): ninguém marca um pedido como pago sem pagar. Dados de cartão nunca são aceites. |
 
 </details>
 
@@ -385,7 +385,7 @@ npm run test:frontend   # 19 testes do front-end (Vitest + Testing Library)
 | Onde | O que testa |
 |---|---|
 | `testes/1-funcionalidades.test.mjs` | menu, pedidos e cozinha em tempo real, preços, pagamento, administração |
-| `testes/2-contas.test.mjs` | conta da mesa: pedir a conta, pagamentos no telemóvel e ao balcão, fechar a conta |
+| `testes/2-contas.test.mjs` | conta da mesa: pedir a conta, dividir, pagamentos ao balcão, fechar a conta |
 | `testes/3-seguranca.test.mjs` | permissões, tokens forjados, login/logout, contas, uploads maliciosos, limites |
 | `testes/4-producao.test.mjs` | configuração da 1.ª conta, CORS, HTTPS, ataque distribuído a uma conta |
 | `client/src/**/*.test.ts(x)` | cliente da API, validação de pagamentos, dividir a conta, formatação, componentes |
@@ -466,7 +466,7 @@ O [render.yaml](render.yaml) cria os 3 serviços de uma vez: base de dados, API 
 1. 📱 Abre o QR code de uma mesa no telemóvel, mostra o botão **EN** e os filtros de alergias, e faz um pedido.
 2. 🔔 Com a **cozinha** aberta noutro ecrã e o som ativado, o pedido aparece com aviso sonoro.
 3. 👨‍🍳 Avança o pedido. O telemóvel mostra "Em preparação…" e depois "Pronto".
-4. 💳 Paga com **MB WAY** (simulado), e a cozinha vê a etiqueta **PAGO**.
+4. 🧾 No telemóvel, carrega em **"Pedir a conta"** e divide-a por pessoas. A equipa recebe o aviso e fecha a conta em **Contas**.
 5. 🙋 Carrega em **"Chamar empregado"**, e a cozinha recebe o alerta.
 6. 📊 No **admin**, esgota um prato: o menu no telemóvel atualiza-se logo. Termina no painel de **Vendas**.
 

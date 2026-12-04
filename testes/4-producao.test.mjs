@@ -46,4 +46,7 @@ ok((await api('/utilizadores', { token: tokenDona })).s === 200, 'a sessão já 
 r = await api('/pedidos/abc?token=x');
 ok(r.s === 400 && !JSON.stringify(r.d).includes('prisma') && !JSON.stringify(r.d).includes('at '), 'mensagens de erro sem detalhes internos');
 
+r = await api('/pedidos/1/pagar', { method: 'POST', body: { token: 'qualquer', metodo: 'mbway' } });
+ok(r.s === 403, 'pagamento pelo telemóvel desligado: ninguém marca um pedido como pago sem pagar');
+
 terminar();

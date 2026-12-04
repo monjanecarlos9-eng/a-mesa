@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { api, mensagemErro } from '../lib/api';
 import { formatarPreco } from '../lib/formatar';
 import { AdminLayout } from '../components/AdminLayout';
+import { PAGAMENTO_ONLINE } from '../lib/config';
 
 interface Estatisticas {
   hoje: { faturacao: number; pedidos: number; ticketMedio: number; emCurso: number; pagoOnline: number; pedidosPagosOnline: number };
@@ -38,12 +39,14 @@ export default function AdminEstatisticas() {
       {!dados && !erro && <p className="text-stone-500">A carregar…</p>}
       {dados && (
         <>
-          <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
+          <div className={`grid grid-cols-2 gap-3 ${PAGAMENTO_ONLINE ? "lg:grid-cols-5" : "lg:grid-cols-4"}`}>
             <Indicador rotulo="Faturação hoje" valor={formatarPreco(dados.hoje.faturacao)} destaque />
             <Indicador rotulo="Pedidos hoje" valor={String(dados.hoje.pedidos)} />
             <Indicador rotulo="Valor médio por pedido" valor={formatarPreco(dados.hoje.ticketMedio)} />
             <Indicador rotulo="Pedidos em curso" valor={String(dados.hoje.emCurso)} />
-            <Indicador rotulo={`Pago no telemóvel (${dados.hoje.pedidosPagosOnline})`} valor={formatarPreco(dados.hoje.pagoOnline)} />
+            {PAGAMENTO_ONLINE && (
+              <Indicador rotulo={`Pago no telemóvel (${dados.hoje.pedidosPagosOnline})`} valor={formatarPreco(dados.hoje.pagoOnline)} />
+            )}
           </div>
 
           <div className="mt-6 grid gap-6 lg:grid-cols-2">

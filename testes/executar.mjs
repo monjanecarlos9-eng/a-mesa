@@ -95,7 +95,7 @@ correr('npx prisma migrate deploy', { DATABASE_URL: urlDb('a_mesa_vazia') });
 
 console.log('🚀 A arrancar as APIs de teste…');
 const segredo = () => crypto.randomBytes(40).toString('hex');
-await arrancarApi(PORTA_DEV, { DATABASE_URL: urlDb('a_mesa_testes'), JWT_SECRET: segredo(), NODE_ENV: 'development', FRONTEND_URL: '', SMTP_URL: '' });
+await arrancarApi(PORTA_DEV, { DATABASE_URL: urlDb('a_mesa_testes'), JWT_SECRET: segredo(), NODE_ENV: 'development', FRONTEND_URL: '', SMTP_URL: '', PAGAMENTO_ONLINE: '1' });
 const logProd = await arrancarApi(PORTA_PROD, {
   DATABASE_URL: urlDb('a_mesa_vazia'),
   JWT_SECRET: segredo(),
@@ -103,6 +103,7 @@ const logProd = await arrancarApi(PORTA_PROD, {
   FRONTEND_URL: 'https://tasca.exemplo.pt',
   CODIGO_CONFIGURACAO: CODIGO,
   SMTP_URL: '',
+  PAGAMENTO_ONLINE: '',
   CLOUDINARY_URL: '',
 });
 

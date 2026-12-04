@@ -7,6 +7,7 @@ import { pedidosLocais } from '../lib/mesaLocal';
 import { BotaoIdioma, useIdioma, type ChaveTexto } from '../lib/idioma';
 import { ESTADOS, indiceEstado, type ContaMesa, type MetodoPagamento, type Pedido } from '../tipos';
 import { agruparPartes, dividirConta } from '../lib/conta';
+import { PAGAMENTO_ONLINE } from '../lib/config';
 import { Logo } from '../components/Logo';
 import { BotaoTema } from '../components/BotaoTema';
 import { Modal } from '../components/Modal';
@@ -130,6 +131,7 @@ export default function EstadoPedido() {
                       {t('pago')} · {nomeMetodo(p.metodoPagamento)}
                     </span>
                   ) : (
+                    PAGAMENTO_ONLINE &&
                     !p.fechadoEm && (
                       <button className="botao-primario py-2!" onClick={() => setAPagar(p)}>
                         {t('pagar')}
@@ -153,7 +155,7 @@ export default function EstadoPedido() {
         <Rodape />
       </main>
 
-      <Modal aberto={!!aPagar} aoFechar={() => setAPagar(null)} titulo={`${t('pagarPedido')} #${aPagar?.id ?? ''}`}>
+      <Modal aberto={PAGAMENTO_ONLINE && !!aPagar} aoFechar={() => setAPagar(null)} titulo={`${t('pagarPedido')} #${aPagar?.id ?? ''}`}>
         {aPagar && (
           <Pagamento
             pedido={aPagar}

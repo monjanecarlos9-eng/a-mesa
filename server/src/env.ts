@@ -43,4 +43,10 @@ export const env = {
    * sem proxy, um atacante falsificava esse cabeçalho para fugir aos limites de tentativas.
    */
   TRUST_PROXY: Number(process.env.TRUST_PROXY ?? (producao ? 1 : 0)),
+  /**
+   * Pagamento pelo telemóvel (SIMULADO). Desligado por omissão: sem um processador de pagamentos real,
+   * qualquer pessoa podia marcar um pedido como pago e esse valor saía da conta a receber.
+   * Para ligar: PAGAMENTO_ONLINE=1 (e VITE_PAGAMENTO_ONLINE=1 no site).
+   */
+  PAGAMENTO_ONLINE: process.env.PAGAMENTO_ONLINE === '1',
 };

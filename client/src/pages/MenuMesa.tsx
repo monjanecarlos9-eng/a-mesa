@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { api, mensagemErro } from '../lib/api';
+import { PAGAMENTO_ONLINE } from '../lib/config';
 import { criarSocket } from '../lib/socket';
 import { formatarPreco } from '../lib/formatar';
 import { carrinhoLocal, pedidosLocais, type ItemCarrinho } from '../lib/mesaLocal';
@@ -356,7 +357,7 @@ export default function MenuMesa({ convidado = false }: { convidado?: boolean })
             <button onClick={enviarPedido} disabled={aEnviar || haIndisponiveis} className="botao-primario mt-4 w-full py-3.5! text-base">
               {aEnviar ? t('aEnviar') : t('enviarPedido')}
             </button>
-            <p className="mt-2 text-center text-xs text-stone-500">{t('pagamentoNoFim')}</p>
+            <p className="mt-2 text-center text-xs text-stone-500">{t(PAGAMENTO_ONLINE ? 'pagamentoNoFim' : 'pagamentoNoFimSo')}</p>
           </>
         )}
       </Modal>

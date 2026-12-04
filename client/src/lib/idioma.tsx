@@ -38,6 +38,7 @@ const TEXTOS = {
   total: { pt: 'Total', en: 'Total' },
   aEnviar: { pt: 'A enviar…', en: 'Sending…' },
   enviarPedido: { pt: 'Enviar pedido para a cozinha', en: 'Send order to the kitchen' },
+  pagamentoNoFimSo: { pt: 'Paga no fim da refeição: carregue em "Pedir a conta" em "Os meus pedidos".', en: 'Pay at the end of your meal: tap "Ask for the bill" in "My orders".' },
   pagamentoNoFim: { pt: 'Pode pagar no telemóvel ou no fim da refeição.', en: 'You can pay on your phone or at the end of the meal.' },
   bemVindo: { pt: 'Bem-vindo!', en: 'Welcome!' },
   leiaQr: { pt: 'Leia o QR code que está na sua mesa para ver o menu e fazer o pedido.', en: 'Scan the QR code on your table to see the menu and order.' },

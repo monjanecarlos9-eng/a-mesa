@@ -7,6 +7,7 @@ import { equipa } from '../middleware/auth';
 import { incluirPedido, serializarPedido } from '../serializar';
 import { obterIo } from '../socket';
 import { limites } from '../seguranca';
+import { env } from '../env';
 
 export const pedidosRouter = Router();
 
@@ -98,6 +99,9 @@ pedidosRouter.get('/:id', async (req, res) => {
  * o servidor só regista o método e a hora — nunca recebe nem guarda números de cartão.
  */
 pedidosRouter.post('/:id/pagar', limites.pedidos, async (req, res) => {
+  if (!env.PAGAMENTO_ONLINE) {
+    throw new HttpError(403, 'O pagamento pelo telemóvel está desligado. Pague no fim da refeição.');
+  }
   const { token, metodo } = z
     .object({ token: z.string().min(1).max(100), metodo: z.enum(['mbway', 'cartao']) })
     .strict() // rejeita campos extra (ex.: alguém a tentar enviar dados de cartão)
