@@ -1,84 +1,202 @@
-# À Mesa — pedidos por QR code 🍽️
+<p align="center">
+  <img src="docs/banner.svg" alt="À Mesa — pedidos por QR code, da mesa à cozinha" width="100%">
+</p>
 
-> © 2026 Carlos. Todos os direitos reservados. Ver [LICENSE](LICENSE).
+<p align="center">
+  <a href="https://github.com/monjanecarlos9-eng/a-mesa/actions/workflows/ci.yml"><img src="https://github.com/monjanecarlos9-eng/a-mesa/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <img src="https://img.shields.io/badge/testes-111%20a%20passar-2ea44f?style=flat-square" alt="111 testes">
+  <img src="https://img.shields.io/badge/npm%20audit-0%20vulnerabilidades-2ea44f?style=flat-square" alt="0 vulnerabilidades">
+  <img src="https://img.shields.io/badge/idiomas-PT%20%7C%20EN-9a3a1d?style=flat-square" alt="PT e EN">
+  <img src="https://img.shields.io/badge/licen%C3%A7a-todos%20os%20direitos%20reservados-7c311e?style=flat-square" alt="Todos os direitos reservados">
+</p>
 
-Sistema de pedidos para restaurantes, demonstrado com o restaurante fictício **Tasca do Zé**.
-O cliente lê o QR code da mesa, escolhe os pratos, envia o pedido e pode pagar no telemóvel.
-A cozinha vê o pedido chegar ao vivo e, quando muda o estado, o cliente vê a mudança.
+<p align="center">
+  <img src="https://img.shields.io/badge/React_19-20232a?style=for-the-badge&logo=react&logoColor=61dafb" alt="React">
+  <img src="https://img.shields.io/badge/TypeScript-3178c6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript">
+  <img src="https://img.shields.io/badge/Tailwind_CSS-0f172a?style=for-the-badge&logo=tailwindcss&logoColor=38bdf8" alt="Tailwind CSS">
+  <img src="https://img.shields.io/badge/Node.js-5fa04e?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js">
+  <img src="https://img.shields.io/badge/Express_5-000000?style=for-the-badge&logo=express&logoColor=white" alt="Express">
+  <img src="https://img.shields.io/badge/Socket.IO-010101?style=for-the-badge&logo=socketdotio&logoColor=white" alt="Socket.IO">
+  <img src="https://img.shields.io/badge/PostgreSQL-4169e1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL">
+  <img src="https://img.shields.io/badge/Prisma-2d3748?style=for-the-badge&logo=prisma&logoColor=white" alt="Prisma">
+  <img src="https://img.shields.io/badge/Docker-2496ed?style=for-the-badge&logo=docker&logoColor=white" alt="Docker">
+</p>
 
-Projeto final (Projeto 4 — Open Project): aplicação full-stack com **3 serviços separados** (front-end, API e base de dados), cada um no seu contentor Docker.
+<p align="center">
+  <b>O cliente lê o QR code da mesa, escolhe os pratos e envia o pedido pelo telemóvel.<br>
+  A cozinha recebe-o ao vivo, e o cliente acompanha cada passo até chegar à mesa.</b><br>
+  <sub>Demonstração com o restaurante fictício <i>Tasca do Zé</i> 🇵🇹</sub>
+</p>
 
-| Cliente: menu da mesa | Cliente: carrinho | Cliente: estado do pedido |
-|---|---|---|
-| ![Menu no telemóvel](docs/screenshots/02-menu-telemovel.png) | ![Carrinho](docs/screenshots/03-carrinho-telemovel.png) | ![Estado do pedido](docs/screenshots/04-estado-pedido-telemovel.png) |
+<p align="center">
+  <a href="#como-funciona">Como funciona</a> ·
+  <a href="#funcionalidades">Funcionalidades</a> ·
+  <a href="#experimentar">Experimentar</a> ·
+  <a href="#arquitetura">Arquitetura</a> ·
+  <a href="#seguranca">Segurança</a> ·
+  <a href="#por-dentro">Por dentro</a>
+</p>
 
-![Painel da cozinha em tempo real](docs/screenshots/05-cozinha.png)
+---
+
+<a id="como-funciona"></a>
+
+## ✨ Como funciona
+
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <img src="docs/screenshots/02-menu-telemovel.png" alt="Menu da mesa no telemóvel" width="240"><br>
+      <b>1. Lê o QR e escolhe</b><br>
+      <sub>Menu da mesa, com filtros de dieta e alergénios, em PT ou EN</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/screenshots/03-carrinho-telemovel.png" alt="Carrinho" width="240"><br>
+      <b>2. Envia o pedido</b><br>
+      <sub>Carrinho com quantidades e observações, como "sem cebola"</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/screenshots/04-estado-pedido-telemovel.png" alt="Estado do pedido" width="240"><br>
+      <b>3. Acompanha ao vivo</b><br>
+      <sub>Do "Pendente" ao "Entregue", e pode pagar pelo telemóvel</sub>
+    </td>
+  </tr>
+</table>
+
+### 👨‍🍳 Do outro lado, a cozinha recebe tudo em tempo real
+
+<p align="center">
+  <img src="docs/screenshots/05-cozinha.png" alt="Painel da cozinha em tempo real" width="100%">
+</p>
+
+Cada pedido novo chega com **aviso sonoro**. Muda-se o estado com **um clique**, e o telemóvel do cliente atualiza-se na hora.
+
+---
+
+<a id="funcionalidades"></a>
+
+## 🎯 Funcionalidades
+
+<table>
+  <tr>
+    <td valign="top" width="50%">
+
+### 📱 Cliente — sem login
+- Menu da mesa a partir do **QR code**
+- **Filtros**: 🌱 vegetariano, 🌾 sem glúten e os **14 alergénios da UE**
+- **Português / English**, com tradução própria de cada prato
+- Carrinho com **observações** por prato
+- **Estado do pedido ao vivo**
+- 💳 **Pagamento** com MB WAY ou cartão (simulado)
+- 🙋 Botão **"Chamar empregado"**
+- 🌙 **Modo escuro**
+- Também se pode **ver o menu como convidado**, sem mesa
+
+</td>
+    <td valign="top" width="50%">
+
+### 🔔 Cozinha
+- Quadro ao vivo: **Pendente → Em preparação → Pronto → Entregue**
+- Aviso sonoro para pedidos novos e chamadas de empregado
+- Destaque das **observações**, dos pedidos **atrasados** e dos **já pagos**
+- Botão para recuar se houver engano
+
+### 🛠️ Administração
+- **Menu**: categorias, pratos, fotos, preços, esgotados, alergénios
+- **Mesas e QR codes**: descarregar, imprimir todos, gerar novos
+- 📊 **Vendas**: faturação do dia, últimos 7 dias, pratos mais pedidos
+- 👥 **Equipa**: aprovar contas, papéis, suspender, recuperar senhas
+
+</td>
+  </tr>
+</table>
 
 <details>
-<summary>Mais capturas de ecrã (administração, login, modo escuro)</summary>
+<summary><b>📸 Ver mais capturas de ecrã</b></summary>
+<br>
 
-![Início](docs/screenshots/01-inicio.png)
-![Gestão do menu](docs/screenshots/06-admin-pratos.png)
-![Mesas e QR codes](docs/screenshots/07-admin-mesas.png)
-![Vendas](docs/screenshots/08-estatisticas.png)
-![Login](docs/screenshots/09-login.png)
-<img src="docs/screenshots/10-menu-modo-escuro.png" alt="Menu em modo escuro" width="300">
+| Gestão do menu | Mesas e QR codes |
+|---|---|
+| ![Gestão do menu](docs/screenshots/06-admin-pratos.png) | ![Mesas e QR codes](docs/screenshots/07-admin-mesas.png) |
+| **Vendas** | **Página inicial** |
+| ![Vendas](docs/screenshots/08-estatisticas.png) | ![Início](docs/screenshots/01-inicio.png) |
+| **Entrada da equipa** | **Modo escuro** |
+| ![Login](docs/screenshots/09-login.png) | <img src="docs/screenshots/10-menu-modo-escuro.png" alt="Menu em modo escuro" width="260"> |
 
 </details>
 
-## Arrancar com Docker (máquina limpa)
+---
 
-Precisas apenas do **Docker** (Docker Desktop no Windows/macOS).
+<a id="experimentar"></a>
+
+## 🚀 Experimentar
+
+### Com Docker — um só comando
 
 ```bash
 docker compose up --build
 ```
 
-Abre **http://localhost:8080**. O compose arranca os 3 serviços, aplica as migrações e cria os dados de exemplo (menu, 10 mesas, contas de teste e vendas dos últimos 7 dias).
+Abre **http://localhost:8080**. Arrancam os 3 serviços (site, API e base de dados), com o menu, 10 mesas, contas de teste e vendas dos últimos 7 dias já preenchidos.
 
-| Serviço | Contentor | Endereço |
-|---|---|---|
-| Front-end (React compilado, servido pelo nginx) | `web` | http://localhost:8080 |
-| API (Express + Socket.IO) | `api` | http://localhost:4000/api/saude |
-| Base de dados (PostgreSQL 17) | `db` | só na rede interna do compose |
+### Sem Docker — para desenvolver
 
-Para parar: `docker compose down`. Para apagar também os dados: `docker compose down -v`.
-
-### Contas de teste
-
-| Papel | Email | Palavra-passe | O que pode fazer |
-|---|---|---|---|
-| Admin | admin@tascadoze.pt | admin123 | tudo: menu, mesas e QR, vendas, equipa, cozinha |
-| Cozinha | cozinha@tascadoze.pt | cozinha123 | painel da cozinha |
-| Cliente | — | — | não faz login: abre o QR de uma mesa (Admin → Mesas e QR) ou "Ver como convidado" |
-
-> Estas contas só existem em desenvolvimento e no `docker compose`. Em produção não são criadas: a **primeira conta registada** no site fica admin.
-
-## Arrancar sem Docker (desenvolvimento)
-
-Precisas apenas do **Node.js 20+**. A base de dados PostgreSQL vem incluída, sem instalar nada.
+Só precisas do **Node.js 20+**. O PostgreSQL vem incluído.
 
 ```bash
-npm run setup     # instala as dependências (só da primeira vez)
-npm run dev       # base de dados + API + site
+npm run setup     # instala tudo (só da primeira vez)
+npm run dev       # base de dados + API + site, com recarga automática
 ```
 
-Abre **http://localhost:5180**. Da primeira vez são criados o menu, 10 mesas e as [contas de teste](#contas-de-teste). O site recarrega sozinho quando mudas o código.
+Abre **http://localhost:5180**.
 
-Portas: site `5180`, API `4000`, PostgreSQL local `5433`. Os dados ficam em `server/.pgdata/`. Apaga essa pasta para recomeçar do zero.
-Se já tiveres outro PostgreSQL configurado em `server/.env`, usa `npm run dev -- --sem-db`.
+### 🔑 Contas de teste
 
-> **npm 11 (allow-scripts):** as aprovações de scripts necessárias (Prisma, esbuild e o PostgreSQL para Windows) estão nos `package.json`.
-> Em macOS ou Linux, corre `npm approve-scripts --allow-scripts-pending` na raiz depois do `npm run setup`.
+| Papel | Email | Palavra-passe | Acesso |
+|---|---|---|---|
+| 🛠️ Admin | `admin@tascadoze.pt` | `admin123` | tudo: menu, mesas e QR, vendas, equipa, cozinha |
+| 👨‍🍳 Cozinha | `cozinha@tascadoze.pt` | `cozinha123` | painel da cozinha |
+| 📱 Cliente | — | — | sem login: abre o QR de uma mesa em **Admin → Mesas e QR**, ou **"Ver como convidado"** |
 
-### Testar com o telemóvel
+> Estas contas só existem localmente. Num site público as palavras-passe são aleatórias, e sem elas a **primeira conta registada** fica admin.
+
+<details>
+<summary><b>📱 Testar com o telemóvel</b></summary>
+<br>
 
 1. Liga o PC e o telemóvel à mesma rede Wi-Fi.
 2. O `npm run dev` mostra um endereço "Network", por exemplo `http://192.168.1.20:5180`.
 3. Em **Admin → Mesas e QR**, põe esse endereço no campo "Endereço usado nos QR codes".
-4. Lê o QR code com o telemóvel.
+4. Lê o QR code com a câmara do telemóvel.
 
-## Arquitetura
+</details>
+
+<details>
+<summary><b>💳 Testar o pagamento</b></summary>
+<br>
+
+O pagamento é **simulado**: o servidor só regista o método e a hora, e os dados do cartão nunca saem do telemóvel.
+- **Cartão:** `4242 4242 4242 4242`, uma validade futura (ex.: `12/29`) e qualquer CVV.
+- **MB WAY:** qualquer número com 9 dígitos começado por 9.
+
+</details>
+
+<details>
+<summary><b>⚙️ Portas, dados e npm 11</b></summary>
+<br>
+
+- Portas: site `5180`, API `4000`, PostgreSQL local `5433`.
+- Os dados ficam em `server/.pgdata/`. Apaga essa pasta para recomeçar do zero.
+- Com outro PostgreSQL em `server/.env`: `npm run dev -- --sem-db`.
+- **npm 11 (allow-scripts):** as aprovações necessárias estão nos `package.json`. Em macOS ou Linux, corre `npm approve-scripts --allow-scripts-pending` depois do `npm run setup`.
+
+</details>
+
+---
+
+<a id="arquitetura"></a>
+
+## 🏗️ Arquitetura
 
 ```mermaid
 flowchart LR
@@ -86,15 +204,15 @@ flowchart LR
         C["📱 Cliente<br/>(menu, carrinho, estado)"]
         E["👨‍🍳 Cozinha / 🛠️ Admin"]
     end
-    subgraph web["Contentor web — nginx"]
+    subgraph web["🌐 web — nginx"]
         SPA["React + TypeScript<br/>(Vite, Tailwind)"]
     end
-    subgraph api["Contentor api — Node.js"]
+    subgraph api["⚙️ api — Node.js"]
         REST["Express 5<br/>API REST /api"]
         WS["Socket.IO<br/>tempo real"]
         PR["Prisma ORM"]
     end
-    subgraph db["Contentor db"]
+    subgraph db["🗄️ db"]
         PG[("PostgreSQL 17")]
     end
     C & E -->|HTTP| SPA
@@ -104,12 +222,13 @@ flowchart LR
     REST -. emite eventos .-> WS
 ```
 
-- **Front-end** (`client/`): SPA em React. Em produção é um conjunto de ficheiros estáticos servidos pelo nginx (Docker) ou pelo Vercel.
-- **API** (`server/`): Express com validação Zod em todas as entradas, autenticação JWT e Socket.IO no mesmo servidor HTTP. Cada alteração relevante (pedido novo, estado, menu) é emitida para a sala certa: `equipa`, `admins` ou `pedido:<id>`.
-- **Base de dados**: PostgreSQL, acedida só pela API através do Prisma. A estrutura evolui por **migrações versionadas** em `server/prisma/migrations/`.
-- No Docker, o nginx encaminha `/api`, `/uploads` e `/socket.io` para a API. O browser fala sempre com a mesma origem.
+- **Site** (`client/`): React, servido como ficheiros estáticos (nginx no Docker).
+- **API** (`server/`): Express com validação Zod em todas as entradas, login com JWT e Socket.IO no mesmo servidor. Cada mudança (pedido novo, estado, menu) é enviada só a quem a deve ver.
+- **Base de dados**: PostgreSQL via Prisma, com **migrações versionadas** em `server/prisma/migrations/`.
 
-### Modelo de dados
+<details>
+<summary><b>🗄️ Modelo de dados</b></summary>
+<br>
 
 ```mermaid
 erDiagram
@@ -181,228 +300,162 @@ erDiagram
     }
 ```
 
-**Porquê PostgreSQL (e não MongoDB)?** Os dados são muito relacionais: um pedido pertence a uma mesa, tem itens, e cada item aponta para um prato. As chaves estrangeiras garantem a consistência, por exemplo não é possível apagar um prato que já foi pedido. As transações garantem que um pedido e os seus itens são gravados juntos ou não são gravados. O `DECIMAL` evita erros de arredondamento nos preços. E as estatísticas de vendas são consultas de agregação (`SUM`, `GROUP BY`), que é onde o SQL é mais forte. O `preco_unitario` fica guardado em cada item, para que mudar o preço de um prato não altere os pedidos antigos.
-
-**Migrações** (`server/prisma/migrations/`, aplicadas com `prisma migrate deploy`):
+**Porquê PostgreSQL?** Os dados são relacionais: um pedido pertence a uma mesa, tem itens, e cada item aponta para um prato. As chaves estrangeiras e as transações garantem a consistência (não se apaga um prato já pedido, e um pedido grava-se inteiro ou não se grava). O `DECIMAL` evita erros de arredondamento nos preços, e as vendas são consultas de agregação, onde o SQL é forte. O `preco_unitario` fica em cada item, para que mudar um preço não altere os pedidos antigos.
 
 | Migração | O que muda |
 |---|---|
-| `20261126000000_init` | tabelas base: utilizadores, categorias, pratos, mesas, pedidos, itens |
+| `20261126000000_init` | utilizadores, categorias, pratos, mesas, pedidos, itens |
 | `20261126141621_contas_e_recuperacao` | aprovação de contas, versão de sessão, recuperação de senha |
-| `20261126142359_alergenios_idiomas_pagamento` | traduções EN, dieta, alergénios, pagamento simulado |
-| `20261126200000_sessoes_terminadas` | logout no servidor (lista de tokens terminados) |
+| `20261126142359_alergenios_idiomas_pagamento` | traduções EN, dieta, alergénios, pagamento |
+| `20261126200000_sessoes_terminadas` | logout no servidor |
 
-## Funcionalidades
+</details>
 
-**Cliente (sem login)**
-- QR code da mesa → menu dessa mesa (`/mesa/:token`)
-- **Ver como convidado** (`/menu`): consultar o menu sem mesa. Não dá para fazer pedidos.
-- Pratos por categoria, com foto, preço, descrição e indicação de "esgotado"
-- **Filtros:** 🌱 vegetariano, 🌾 sem glúten e "tenho alergia a…", com os 14 alergénios da UE
-- **Português / English** (botão PT/EN). Os pratos podem ter tradução própria.
-- Carrinho com quantidades e observações ("sem cebola")
-- Estado do pedido em tempo real (`/mesa/:token/pedido`)
-- **Pagamento simulado** com MB WAY ou cartão (ver mais abaixo)
-- Botão **"Chamar empregado"**
-- O menu atualiza-se sozinho quando o admin muda um preço ou esgota um prato
-- Modo escuro
+---
 
-**Equipa**
-- **Criar conta** (`/registar`): a primeira conta do sistema fica admin. As seguintes aguardam aprovação do admin.
-- **Login / logout**: o logout invalida o token no servidor, e não apenas no browser.
-- **Recuperar senha** (`/recuperar-senha`): link por email, de uso único, válido 30 minutos. Sem email configurado, o admin pode gerar o link em *Equipa*.
-- Mudar a própria senha (cozinha e admin)
+<a id="seguranca"></a>
 
-**Cozinha**
-- Painel ao vivo em colunas: Pendente → Em preparação → Pronto → Entregue
-- Muda o estado com um clique, com botão para recuar se houver engano
-- Aviso sonoro para pedidos novos e chamadas de empregado
-- Destaque das observações, dos pedidos atrasados (mais de 20 min) e dos pedidos já pagos
+## 🔒 Segurança
 
-**Administração**
-- Menu: categorias e pratos, esgotados, fotos, tradução inglesa, dieta e alergénios
-- Mesas e QR codes: descarregar em PNG, imprimir todos, gerar novo QR
-- Vendas: faturação do dia, valor pago no telemóvel, últimos 7 dias, pratos mais pedidos
-- Equipa: aprovar ou recusar contas, mudar papéis, suspender, remover, gerar link de senha
+Pensado desde o início para resistir aos ataques mais comuns. Destaques:
 
-## Segurança
+| | |
+|---|---|
+| 🔐 **Senhas** | bcrypt (custo 12), mínimo de 8 caracteres com letras e números |
+| 🚦 **Força bruta** | limites por IP **e** por conta, que travam ataques vindos de muitos IPs |
+| 🎫 **Sessões** | JWT verificado na base de dados a cada pedido; o logout invalida-o mesmo que tenha sido copiado |
+| 💶 **Preços** | vêm sempre da base de dados, nunca do telemóvel do cliente |
+| 🖼️ **Uploads** | só imagens verdadeiras, confirmadas pelos primeiros bytes do ficheiro |
+| 🛡️ **Navegador** | Helmet, CSP sem scripts inline, HSTS, `X-Frame-Options: DENY`, CORS restrito |
+
+<details>
+<summary><b>Ver a tabela completa de ameaças e proteções</b></summary>
+<br>
 
 | Ameaça | Proteção |
 |---|---|
-| Adivinhar senhas | Limite de 10 tentativas **falhadas** por IP a cada 15 min, e de 20 por **conta** a cada hora (trava ataques vindos de muitos IPs). bcrypt com custo 12. Tempo de resposta igual quer o email exista quer não. |
-| Ficar dono do site no lançamento | Em produção, a 1.ª conta (admin) exige o `CODIGO_CONFIGURACAO` secreto do servidor |
-| Fugir aos limites com IPs falsos | O `X-Forwarded-For` só é aceite atrás de um proxy real (`TRUST_PROXY`, 1 no Render e 0 em local) |
-| Senhas fracas | Mínimo de 8 caracteres, com letras e números (validado no servidor) |
+| Adivinhar senhas | 10 tentativas **falhadas** por IP a cada 15 min e 20 por **conta** a cada hora. Tempo de resposta igual quer o email exista quer não. |
+| Ficar dono do site no lançamento | Num site novo, a 1.ª conta (admin) exige o `CODIGO_CONFIGURACAO` secreto do servidor |
+| Fugir aos limites com IPs falsos | O `X-Forwarded-For` só é aceite atrás de um proxy real (`TRUST_PROXY`) |
 | Descobrir quem tem conta | "Recuperar senha" responde sempre o mesmo |
 | Alguém registar-se e entrar na cozinha | Contas novas ficam pendentes até o admin aprovar |
-| Sessões roubadas ou antigas | JWT HS256 de 12 h, verificado na BD a cada pedido. O **logout** põe o token numa lista de sessões terminadas, por isso uma cópia dele deixa de servir. Mudar a senha, o papel ou suspender **termina todas as sessões** e **corta logo a ligação em tempo real** (Socket.IO). |
-| Links de recuperação | Token de 256 bits; só o hash SHA-256 é guardado. Uso único e 30 min de validade. |
-| Alterar preços pelo cliente | O cliente envia só IDs e quantidades. Os preços vêm sempre da BD. |
-| Ver pedidos de outras mesas | Consultar e acompanhar um pedido exige o token do QR da mesa |
-| Pedidos falsos em massa | Limite por mesa (10 pedidos/min), não por IP: as mesas não se bloqueiam umas às outras no Wi-Fi do restaurante |
-| Uploads maliciosos | Só JPG, PNG, WEBP e GIF até 5 MB, confirmados pelos primeiros bytes do ficheiro. Nome aleatório. |
-| URLs perigosos nas imagens | Só são aceites `https://`, `http://` ou `/uploads/…` (bloqueia `javascript:` e `data:`) |
-| XSS, clickjacking | React escapa o texto. Helmet na API. CSP sem scripts inline, `X-Frame-Options: DENY` e HSTS no Vercel. |
-| Outros sites a usar a API | CORS limitado a `FRONTEND_URL` (obrigatório em produção) |
-| Ataques sem rasto | Registo de segurança (`[seguranca]` nos logs): logins falhados, bloqueios, contas criadas, papéis alterados, senhas redefinidas. Nunca regista senhas. |
-| Base de dados exposta na rede | O PostgreSQL local só aceita ligações do próprio PC (`localhost`) |
-| Erros que revelam o interior | Respostas de erro genéricas, sem stack traces. Pedidos gigantes → 413. |
+| Sessões roubadas ou antigas | Mudar a senha, o papel ou suspender **termina todas as sessões** e **corta logo o tempo real** |
+| Links de recuperação | Token de 256 bits; só o hash SHA-256 é guardado. Uso único, 30 min de validade. |
+| Ver pedidos de outras mesas | Acompanhar um pedido exige o token do QR da mesa |
+| Pedidos falsos em massa | Limite por mesa, para as mesas não se bloquearem umas às outras no mesmo Wi-Fi |
+| URLs perigosos nas imagens | Só `https://`, `http://` ou `/uploads/…` (bloqueia `javascript:` e `data:`) |
+| Ataques sem rasto | Registo `[seguranca]` com logins falhados, bloqueios, contas e papéis alterados, sem nunca registar senhas |
+| Erros que revelam o interior | Mensagens genéricas, sem stack traces. Pedidos gigantes recebem 413. |
 | Má configuração em produção | O servidor recusa arrancar sem `JWT_SECRET` (32+ caracteres) e sem `FRONTEND_URL` |
-| Dados de cartão | O pagamento é simulado: os dados só são validados no browser e **nunca são enviados**. O servidor recusa pedidos com campos a mais. |
+| Dados de cartão | Nunca são enviados ao servidor, que recusa pedidos com campos a mais |
 
-`npm audit`: 0 vulnerabilidades no servidor e no cliente.
+</details>
 
-**O que continua a depender de ti:** senhas fortes para as contas reais, guardar o `CODIGO_CONFIGURACAO` e o `JWT_SECRET` em segredo (nunca no GitHub), manter as dependências atualizadas (`npm audit`) e reimprimir os QR codes se uma foto deles circular (**Mesas → 🔄**).
+---
 
-## Qualidade: lint, testes e CI
+<a id="por-dentro"></a>
+
+## 🔬 Por dentro
+
+<details>
+<summary><b>🧪 Testes e CI — 111 testes automáticos</b></summary>
+<br>
 
 ```bash
-npm run lint            # ESLint em todo o projeto (front-end, back-end, scripts e testes)
-npm test                # todos os testes (back-end + front-end)
-npm run test:backend    # só os 97 testes da API
-npm run test:frontend   # só os 14 testes do front-end
+npm run lint            # ESLint em todo o projeto
+npm test                # todos os testes
+npm run test:backend    # 97 testes da API, contra servidores reais
+npm run test:frontend   # 14 testes do front-end (Vitest + Testing Library)
 ```
 
-**Back-end — 97 testes** (`testes/`): correm contra servidores reais, com uma base de dados temporária, uma API em modo desenvolvimento e outra em modo **produção**. Tudo é apagado no fim, e os teus dados em `server/.pgdata` não são tocados.
-
-| Ficheiro | O que testa |
+| Onde | O que testa |
 |---|---|
 | `testes/1-funcionalidades.test.mjs` | menu, pedidos e cozinha em tempo real, preços, pagamento, administração |
-| `testes/2-seguranca.test.mjs` | permissões, tokens forjados, login/logout, contas, recuperação de senha, sessões cortadas, uploads maliciosos, limites de tentativas |
-| `testes/3-producao.test.mjs` | código de configuração da 1.ª conta, CORS, HTTPS, ataque distribuído a uma conta |
+| `testes/2-seguranca.test.mjs` | permissões, tokens forjados, login/logout, contas, uploads maliciosos, limites |
+| `testes/3-producao.test.mjs` | configuração da 1.ª conta, CORS, HTTPS, ataque distribuído a uma conta |
+| `client/src/**/*.test.ts(x)` | cliente da API, validação de pagamentos, formatação, componentes |
 
-**Front-end — 14 testes** (`client/src/**/*.test.ts(x)`, Vitest + Testing Library):
+Os testes da API usam uma base de dados temporária, que é apagada no fim.
+A **CI no GitHub Actions** corre o lint, os tipos, os 111 testes, o build e um `docker compose up` real em cada push e em cada Pull Request.
 
-| Ficheiro | O que testa |
-|---|---|
-| `lib/api.test.ts` | envio do token, mensagens de erro do servidor, fim de sessão em 401, sem ligação |
-| `lib/pagamento.test.ts` | validação de cartão (Luhn), validade, MB WAY e CVV |
-| `lib/formatar.test.ts` | preços em euros, "há 15 min" |
-| `components/componentes.test.tsx` | mostrar/ocultar senha, troca PT/EN, aviso de direitos de autor |
+</details>
 
-**CI no GitHub Actions** (`.github/workflows/ci.yml`), em cada Pull Request e em cada push para a `main`:
-1. **Lint, tipos e testes**: ESLint, TypeScript, os 14 testes do front-end, os 97 do back-end (num PostgreSQL de serviço) e o build de produção.
-2. **docker compose up**: constrói e arranca os 3 contentores e confirma que o site, a API, os dados de exemplo e o login respondem.
+<details>
+<summary><b>📚 API REST</b></summary>
+<br>
 
-### Pagamento simulado
-
-Não há nenhum processador de pagamentos real. O servidor só regista o método (MB WAY ou cartão) e a hora.
-Para testar com cartão, usa **4242 4242 4242 4242**, uma validade futura (ex.: 12/29) e qualquer CVV.
-Para MB WAY, usa qualquer número com 9 dígitos começado por 9.
-Para pagamentos reais seria preciso integrar um serviço como SIBS, Stripe ou easypay.
-
-## Tecnologias
-
-| Parte | Ferramenta |
-|---|---|
-| Front-end | React 19 + TypeScript (Vite), React Router 7, Tailwind CSS 4 |
-| Back-end | Node.js + Express 5 + TypeScript, Zod, Helmet, express-rate-limit |
-| Base de dados | PostgreSQL com Prisma 6 (local: `embedded-postgres`) |
-| Tempo real | Socket.IO |
-| Login | JWT + bcrypt (`bcryptjs`) |
-| Email | Nodemailer (qualquer SMTP) |
-| QR codes | `qrcode` |
-| Imagens | Cloudinary, ou Multer para o disco local |
-| Contentores | Docker + Docker Compose (nginx para o front-end) |
-| Qualidade | ESLint, Vitest + Testing Library, testes de integração da API, GitHub Actions |
-| Deploy | Vercel (front-end) + Render (back-end e base de dados) |
-
-## Estrutura
-
-```
-docker-compose.yml          os 3 serviços: web (nginx), api (Node), db (PostgreSQL)
-.github/workflows/ci.yml    CI: lint + testes + docker compose em cada Pull Request
-docs/api.http               documentação da API, com pedidos prontos a executar
-docs/screenshots/           capturas de ecrã
-eslint.config.mjs           regras de lint de todo o projeto
-dev.mjs                     arranque local sem Docker (BD + API + site)
-scripts/db-local.mjs        PostgreSQL embutido para desenvolvimento
-testes/                     testes da API (back-end) + executor
-server/
-  Dockerfile                imagem da API (aplica migrações + seed ao arrancar)
-  prisma/schema.prisma      utilizadores, recuperacoes_senha, sessoes_terminadas, categorias, pratos, mesas, pedidos, itens_pedido
-  prisma/migrations/        migrações SQL
-  prisma/seed.ts            dados de exemplo da Tasca do Zé (PT + EN + alergénios)
-  src/index.ts              Express + Helmet + CORS + Socket.IO
-  src/seguranca.ts          senhas, validação, limites de tentativas
-  src/routes/               auth, utilizadores, menu, mesas, pedidos, pratos, categorias, estatisticas, upload
-client/
-  Dockerfile, nginx.conf    imagem do front-end (build do Vite servido pelo nginx)
-  src/pages/                MenuMesa, EstadoPedido, Login, Conta (registo/recuperação), Cozinha, Admin*
-  src/**/*.test.ts(x)       testes do front-end
-  src/lib/idioma.tsx        textos PT/EN e alergénios
-  vercel.json               rotas da SPA e cabeçalhos de segurança
-render.yaml                 blueprint de deploy no Render
-```
-
-## API
-
-A documentação completa, com exemplos de pedidos e respostas que podes executar, está em **[docs/api.http](docs/api.http)**. Abre-a no VS Code com a extensão *REST Client* e carrega em "Send Request".
-Os erros vêm sempre como `{ "erro": "mensagem legível" }` com o código HTTP certo (400, 401, 403, 404, 409, 413 ou 429), e o front-end mostra essa mensagem ao utilizador.
+A documentação completa, com pedidos prontos a executar, está em **[docs/api.http](docs/api.http)** (VS Code + extensão *REST Client*).
+Os erros vêm sempre como `{ "erro": "mensagem legível" }`, com o código HTTP certo.
 
 | Método | Rota | Acesso | Descrição |
 |---|---|---|---|
-| POST | `/api/auth/login` | público | `{ token, utilizador }` |
-| POST | `/api/auth/sair` | equipa | logout: o token deixa de ser aceite |
-| GET | `/api/auth/eu` | equipa | dados da sessão atual |
-| POST | `/api/auth/registar` | público | cria conta (1.ª = admin; restantes pendentes) |
-| POST | `/api/auth/recuperar` | público | envia link de recuperação |
-| GET/POST | `/api/auth/redefinir[/:token]` | público, com token | valida o link / grava a nova senha |
-| POST | `/api/auth/alterar-senha` | equipa | muda a própria senha |
-| GET | `/api/menu` | público | categorias com pratos (PT/EN, alergénios) |
-| GET | `/api/mesas/:token` | público | confirma a mesa |
-| POST | `/api/mesas/:token/chamar` | público | chama o empregado → `chamar_empregado` |
+| POST | `/api/auth/login` · `/api/auth/sair` | público · equipa | entrar / terminar sessão |
+| POST | `/api/auth/registar` · `/api/auth/recuperar` | público | criar conta / recuperar senha |
+| GET | `/api/menu` | público | categorias e pratos (PT/EN, alergénios) |
+| POST | `/api/mesas/:token/chamar` | público | chama o empregado |
 | POST | `/api/pedidos` | público | cria o pedido → `novo_pedido` |
-| GET | `/api/pedidos/:id?token=` | público, com token da mesa | estado de um pedido |
-| POST | `/api/pedidos/:id/pagar` | público, com token da mesa | pagamento simulado → `estado_atualizado` |
-| GET | `/api/pedidos?estado=` | cozinha/admin | pedidos das últimas 24 h |
+| GET | `/api/pedidos/:id?token=` | público, com token da mesa | estado do pedido |
+| POST | `/api/pedidos/:id/pagar` | público, com token da mesa | pagamento simulado |
 | PATCH | `/api/pedidos/:id/estado` | cozinha/admin | muda o estado → `estado_atualizado` |
-| CRUD | `/api/pratos`, `/api/categorias`, `/api/mesas` | admin | gestão; alterações ao menu → `menu_atualizado` |
-| GET/PATCH/DELETE | `/api/utilizadores[/:id]` | admin | gestão da equipa |
-| POST | `/api/utilizadores/:id/link-recuperacao` | admin | gera link de senha |
-| POST | `/api/upload` | admin | campo `imagem` → `{ url }` |
-| GET | `/api/estatisticas` | admin | vendas |
+| CRUD | `/api/pratos` · `/api/categorias` · `/api/mesas` | admin | gestão do menu e das mesas |
+| GET | `/api/estatisticas` · `/api/utilizadores` | admin | vendas / equipa |
 
-## Deploy
+</details>
 
-Tudo no **Render**, com um só Blueprint ([render.yaml](render.yaml)) que cria os 3 serviços: base de dados, API e site.
+<details>
+<summary><b>📁 Estrutura do projeto</b></summary>
+<br>
 
-1. Entra em **https://dashboard.render.com** com a conta do GitHub.
-2. Carrega em **New → Blueprint**, escolhe o repositório `a-mesa` e depois **Apply**. Os campos opcionais (`SMTP_URL`, `CLOUDINARY_URL`) podem ficar vazios.
-3. Espera que os 3 serviços fiquem **Live**. Demora uns 5 a 10 minutos da primeira vez.
-4. Confirma os endereços. Se o Render tiver acrescentado letras aos nomes, acerta duas variáveis e faz **Manual Deploy**:
-   - `a-mesa-tasca-api` → `FRONTEND_URL` = endereço do site
-   - `a-mesa-tasca` → `VITE_API_URL` = endereço da API
-5. **Contas de teste:** são as mesmas (admin@tascadoze.pt e cozinha@tascadoze.pt), mas com **senhas aleatórias**. Vês os valores em `a-mesa-tasca-api` → **Environment** → `DEMO_SENHA_ADMIN` e `DEMO_SENHA_COZINHA`. Dá-as ao professor em privado e nunca as escrevas no GitHub.
+```
+client/                     site (React + Vite + Tailwind)
+  src/pages/                menu, estado do pedido, cozinha, administração, contas
+  src/lib/                  API, tempo real, idiomas PT/EN, pagamentos
+  Dockerfile, nginx.conf    imagem do site
+server/                     API (Express + Prisma + Socket.IO)
+  prisma/                   esquema, migrações e dados de exemplo
+  src/routes/               auth, menu, mesas, pedidos, pratos, categorias, estatísticas, equipa, upload
+  src/seguranca.ts          senhas, validação, limites de tentativas
+  Dockerfile                imagem da API
+testes/                     testes da API
+docs/                       API (.http), capturas de ecrã e banner
+docker-compose.yml          os 3 serviços: web, api, db
+render.yaml                 deploy no Render com um clique
+.github/workflows/ci.yml    lint + testes + Docker em cada push
+```
 
-O `JWT_SECRET` e as senhas são gerados pelo Render, por isso nenhum segredo fica no repositório. O https é automático, e o site tem os mesmos cabeçalhos de segurança do [client/vercel.json](client/vercel.json).
+</details>
 
-> **Plano grátis:** a API adormece ao fim de 15 min sem uso, e o primeiro pedido a seguir demora cerca de 1 minuto. Abre o site uns minutos antes da apresentação. A base de dados grátis expira ao fim de cerca de 30 dias, e as fotos carregadas apagam-se a cada deploy (usa `CLOUDINARY_URL` para as guardar).
->
-> O front-end também pode ir para o **Vercel** (Root Directory `client`, variável `VITE_API_URL`), que usa o [client/vercel.json](client/vercel.json).
+<details>
+<summary><b>☁️ Pôr online (Render)</b></summary>
+<br>
 
-**Endereço público:** _(acrescentar aqui depois do deploy)_
+O [render.yaml](render.yaml) cria os 3 serviços de uma vez: base de dados, API e site, com https automático.
 
-## Forma de trabalhar
+1. Abre **https://render.com/deploy?repo=https://github.com/monjanecarlos9-eng/a-mesa** e entra com o GitHub.
+2. Carrega em **Apply** e espera que os 3 serviços fiquem **Live** (5 a 10 minutos da primeira vez).
+3. Se o Render tiver acrescentado letras aos nomes, acerta `FRONTEND_URL` (na API) e `VITE_API_URL` (no site) e faz **Manual Deploy**.
+4. As palavras-passe das contas de teste são **aleatórias**. Estão em `a-mesa-tasca-api` → **Environment** → `DEMO_SENHA_ADMIN` e `DEMO_SENHA_COZINHA`.
 
-- Cada funcionalidade nasce como cartão no **Trello** (Backlog · Sprint · Em curso · Em revisão · Feito), com critérios de aceitação.
-- Trabalho em **branches** (`feat/...`, `fix/...`). Nada entra na `main` sem **Pull Request** revisto por outro membro e com a CI verde.
-- Mensagens de commit em **Conventional Commits**, por exemplo `feat: chamar empregado`, `fix: limite de pedidos por mesa`, `test: logout`, `docs: README`.
-- Só dados fictícios (seeds). O restaurante Tasca do Zé, o menu e as contas são inventados.
+> No plano grátis, a API adormece ao fim de 15 min sem uso e o primeiro pedido seguinte demora cerca de 1 minuto. A base de dados grátis expira ao fim de cerca de 30 dias. Para guardar as fotos dos pratos entre deploys, define `CLOUDINARY_URL`.
 
-## Guião da apresentação
+</details>
 
-1. Projeta o QR code de uma mesa e pede a alguém do júri para fazer um pedido. Mostra o botão **EN** e os filtros de alergias.
-2. Tem a **cozinha** aberta noutro ecrã, com o **som ativado**. O pedido aparece com aviso sonoro.
-3. Avança o pedido na cozinha. O telemóvel do júri mostra "Em preparação…" e depois "Pronto".
-4. O júri **paga com MB WAY** (simulado) e a cozinha vê a etiqueta "PAGO".
-5. Carrega em **"Chamar empregado"**. A cozinha recebe o alerta.
-6. Fecha com o **admin**: muda um preço ou esgota um prato, e o menu no telemóvel atualiza-se logo. Termina no painel de **Vendas**.
+---
 
-## Direitos de autor
+## 🎬 Demonstração em 5 minutos
 
-© 2026 Carlos. **Todos os direitos reservados.** Ver [LICENSE](LICENSE).
+1. 📱 Abre o QR code de uma mesa no telemóvel, mostra o botão **EN** e os filtros de alergias, e faz um pedido.
+2. 🔔 Com a **cozinha** aberta noutro ecrã e o som ativado, o pedido aparece com aviso sonoro.
+3. 👨‍🍳 Avança o pedido. O telemóvel mostra "Em preparação…" e depois "Pronto".
+4. 💳 Paga com **MB WAY** (simulado), e a cozinha vê a etiqueta **PAGO**.
+5. 🙋 Carrega em **"Chamar empregado"**, e a cozinha recebe o alerta.
+6. 📊 No **admin**, esgota um prato: o menu no telemóvel atualiza-se logo. Termina no painel de **Vendas**.
 
-É proibido copiar, modificar, distribuir ou usar este projeto comercialmente sem autorização escrita do autor.
-Os docentes e o júri podem instalá-lo e analisá-lo apenas para o avaliar.
-As bibliotecas de código aberto usadas mantêm as suas próprias licenças.
+---
+
+<p align="center">
+  <img src="client/public/logo.svg" alt="" width="48"><br>
+  <b>À Mesa</b> · © 2026 Carlos · Todos os direitos reservados<br>
+  <sub>É proibido copiar, modificar, distribuir ou usar este projeto sem autorização escrita do autor. Ver <a href="LICENSE">LICENSE</a>.<br>
+  As bibliotecas de código aberto usadas mantêm as suas próprias licenças.</sub>
+</p>
