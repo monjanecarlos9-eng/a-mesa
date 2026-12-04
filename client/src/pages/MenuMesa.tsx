@@ -162,7 +162,9 @@ export default function MenuMesa({ convidado = false }: { convidado?: boolean })
 
   const chip = (ativo: boolean) =>
     `whitespace-nowrap rounded-full border px-3 py-1 text-sm font-medium transition ${
-      ativo ? 'border-emerald-600 bg-emerald-600 text-white' : 'border-stone-300 bg-white hover:border-emerald-500 dark:border-stone-700 dark:bg-stone-900'
+      ativo
+        ? 'border-azulejo-600 bg-azulejo-600 text-white shadow-sm shadow-azulejo-900/20'
+        : 'border-stone-300 bg-white hover:border-azulejo-400 hover:text-azulejo-700 dark:border-stone-700 dark:bg-stone-900 dark:hover:text-azulejo-300'
     }`;
 
   return (
@@ -176,7 +178,7 @@ export default function MenuMesa({ convidado = false }: { convidado?: boolean })
           </Link>
           <div className="flex items-center gap-1">
             {mesa ? (
-              <span className="rounded-full bg-tasca-700 px-3 py-1 text-sm font-bold text-white">
+              <span className="rounded-full bg-linear-to-b from-tasca-600 to-tasca-700 px-3 py-1 text-sm font-bold text-white shadow-sm shadow-tasca-900/25">
                 {t('mesa')} {mesa.numero}
               </span>
             ) : (
@@ -192,7 +194,9 @@ export default function MenuMesa({ convidado = false }: { convidado?: boolean })
               key={c.id}
               onClick={() => irParaCategoria(c.id)}
               className={`whitespace-nowrap rounded-full border px-3.5 py-1.5 text-sm font-medium transition ${
-                categoriaAtiva === c.id ? 'border-tasca-700 bg-tasca-700 text-white' : 'border-stone-300 bg-white hover:border-tasca-400 dark:border-stone-700 dark:bg-stone-900'
+                categoriaAtiva === c.id
+                  ? 'border-tasca-700 bg-linear-to-b from-tasca-600 to-tasca-700 text-white shadow-sm shadow-tasca-900/25'
+                  : 'border-stone-300 bg-white hover:border-tasca-400 hover:text-tasca-700 dark:border-stone-700 dark:bg-stone-900 dark:hover:text-tasca-300'
               }`}
             >
               {traduzir(c.nome, c.nomeEn)}

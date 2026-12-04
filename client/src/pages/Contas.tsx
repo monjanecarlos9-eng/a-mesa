@@ -157,7 +157,7 @@ export default function Contas() {
                 </dl>
 
                 {c.porEntregar > 0 && (
-                  <p className="mt-3 rounded-lg bg-sky-50 px-3 py-2 text-xs font-medium text-sky-900 dark:bg-sky-950 dark:text-sky-200">
+                  <p className="mt-3 rounded-lg bg-azulejo-50 px-3 py-2 text-xs font-medium text-azulejo-900 dark:bg-azulejo-950 dark:text-azulejo-200">
                     👨‍🍳 {c.porEntregar} {c.porEntregar === 1 ? 'pedido ainda por entregar' : 'pedidos ainda por entregar'}
                   </p>
                 )}
@@ -290,7 +290,7 @@ function FecharConta({ conta, aoFechar }: { conta: ContaMesa; aoFechar: (total: 
       )}
 
       {bloqueado && (
-        <p className="mt-4 rounded-xl bg-sky-50 p-3 text-sm text-sky-900 dark:bg-sky-950 dark:text-sky-200">
+        <p className="mt-4 rounded-xl bg-azulejo-50 p-3 text-sm text-azulejo-900 dark:bg-azulejo-950 dark:text-azulejo-200">
           👨‍🍳 Ainda há {conta.porEntregar === 1 ? '1 pedido' : `${conta.porEntregar} pedidos`} por entregar. Entrega-os na cozinha antes de fechar a conta.
         </p>
       )}

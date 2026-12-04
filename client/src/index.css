@@ -17,6 +17,34 @@
   --color-tasca-700: #9a3a1d;
   --color-tasca-800: #7c311e;
   --color-tasca-900: #652a1b;
+  --color-tasca-950: #3d170e;
+
+  /* Azul azulejo: a segunda cor da marca, ao lado da terracota */
+  --color-azulejo-50: #eef4fb;
+  --color-azulejo-100: #d9e6f6;
+  --color-azulejo-200: #b6cdec;
+  --color-azulejo-300: #86ace0;
+  --color-azulejo-400: #5287cf;
+  --color-azulejo-500: #2f68bb;
+  --color-azulejo-600: #24539e;
+  --color-azulejo-700: #1f4580;
+  --color-azulejo-800: #1d3b69;
+  --color-azulejo-900: #1b3256;
+  --color-azulejo-950: #121f37;
+
+  /* Neutros quentes (areia e café) em vez do cinzento frio: o site todo ganha calor,
+     e o modo escuro passa a castanho café em vez de preto */
+  --color-stone-50: #fbf8f4;
+  --color-stone-100: #f5efe8;
+  --color-stone-200: #ebe2d7;
+  --color-stone-300: #dacdbe;
+  --color-stone-400: #ab9c8e;
+  --color-stone-500: #807163;
+  --color-stone-600: #63564b;
+  --color-stone-700: #4d423a;
+  --color-stone-800: #362e29;
+  --color-stone-900: #251f1b;
+  --color-stone-950: #18130f;
 }
 
 html {
@@ -24,8 +52,15 @@ html {
 }
 
 body {
-  @apply bg-[#fbf7f2] font-sans text-stone-900 antialiased dark:bg-stone-950 dark:text-stone-100;
+  @apply bg-stone-50 font-sans text-stone-900 antialiased dark:bg-stone-950 dark:text-stone-100;
+  /* Luz quente muito suave no topo da página */
+  background-image: radial-gradient(1200px 500px at 50% -120px, rgb(250 230 214 / 0.55), transparent 70%);
+  background-repeat: no-repeat;
   font-feature-settings: "cv11", "ss01";
+}
+
+.dark body {
+  background-image: radial-gradient(1200px 500px at 50% -160px, rgb(154 58 29 / 0.22), transparent 70%);
 }
 
 h1, h2, h3, .font-display {
@@ -34,7 +69,10 @@ h1, h2, h3, .font-display {
 
 /* Fundo terracota da marca (cabeçalhos e destaques) */
 @utility fundo-tasca {
-  background-image: linear-gradient(135deg, #652a1b 0%, #9a3a1d 55%, #d45f2a 100%);
+  background-color: #8f3419;
+  background-image:
+    radial-gradient(900px 400px at 85% 110%, rgb(232 140 70 / 0.55), transparent 60%),
+    linear-gradient(135deg, #4f1d12 0%, #8f3419 45%, #c4532a 85%, #db7a3c 100%);
 }
 
 /* Padrão de azulejo português, em linha fina, para pôr por cima do fundo terracota */
@@ -48,8 +86,8 @@ h1, h2, h3, .font-display {
     disabled:cursor-not-allowed disabled:opacity-50;
 }
 @utility botao-primario {
-  @apply botao bg-tasca-700 text-white shadow-sm shadow-tasca-900/25 hover:bg-tasca-800 hover:shadow-md active:scale-[0.98]
-    dark:bg-tasca-600 dark:hover:bg-tasca-700;
+  @apply botao bg-linear-to-b from-tasca-600 to-tasca-700 text-white shadow-sm shadow-tasca-900/30 ring-1 ring-inset ring-white/10
+    hover:from-tasca-700 hover:to-tasca-800 hover:shadow-md active:scale-[0.98];
 }
 @utility botao-secundario {
   @apply botao border border-stone-300 bg-white text-stone-800 hover:bg-stone-100

@@ -16,7 +16,7 @@ const MAX_ENTREGUES = 12;
 
 const CORES_COLUNA: Record<Estado, string> = {
   pendente: 'border-t-amber-500',
-  em_preparacao: 'border-t-sky-500',
+  em_preparacao: 'border-t-azulejo-500',
   pronto: 'border-t-emerald-500',
   entregue: 'border-t-stone-400',
 };

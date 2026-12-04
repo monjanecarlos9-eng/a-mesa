@@ -4,10 +4,23 @@ import { BotaoTema } from '../components/BotaoTema';
 import { BotaoIdioma, useIdioma, type ChaveTexto } from '../lib/idioma';
 import { Rodape } from '../components/Rodape';
 
-const PASSOS: { emoji: string; titulo: ChaveTexto; texto: ChaveTexto }[] = [
-  { emoji: '📱', titulo: 'passo1Titulo', texto: 'passo1Texto' },
-  { emoji: '🛒', titulo: 'passo2Titulo', texto: 'passo2Texto' },
-  { emoji: '🔔', titulo: 'passo3Titulo', texto: 'passo3Texto' },
+// Cada passo com uma cor da paleta: terracota, azul azulejo e verde azeitona
+const PASSOS: { emoji: string; titulo: ChaveTexto; texto: ChaveTexto; icone: string; numero: string; barra: string }[] = [
+  {
+    emoji: '📱', titulo: 'passo1Titulo', texto: 'passo1Texto',
+    icone: 'bg-tasca-50 ring-tasca-100 dark:bg-tasca-900/40 dark:ring-tasca-900',
+    numero: 'text-tasca-100 dark:text-tasca-900/70', barra: 'from-tasca-500 to-tasca-300',
+  },
+  {
+    emoji: '🛒', titulo: 'passo2Titulo', texto: 'passo2Texto',
+    icone: 'bg-azulejo-50 ring-azulejo-100 dark:bg-azulejo-900/40 dark:ring-azulejo-900',
+    numero: 'text-azulejo-100 dark:text-azulejo-900/70', barra: 'from-azulejo-500 to-azulejo-300',
+  },
+  {
+    emoji: '🔔', titulo: 'passo3Titulo', texto: 'passo3Texto',
+    icone: 'bg-lime-50 ring-lime-100 dark:bg-lime-950/50 dark:ring-lime-900',
+    numero: 'text-lime-100 dark:text-lime-950', barra: 'from-lime-600 to-lime-300',
+  },
 ];
 
 export default function Inicio() {
@@ -51,11 +64,12 @@ export default function Inicio() {
         <h2 className="text-center font-display text-3xl font-semibold tracking-tight">{t('comoFunciona')}</h2>
         <ol className="mt-10 grid gap-5 sm:grid-cols-3">
           {PASSOS.map((p, i) => (
-            <li key={p.titulo} className="cartao relative p-6">
-              <span className="absolute right-5 top-4 font-display text-5xl font-semibold text-tasca-100 dark:text-tasca-900/60" aria-hidden>
+            <li key={p.titulo} className="cartao relative overflow-hidden p-6">
+              <span className={`absolute inset-x-0 top-0 h-1 bg-linear-to-r ${p.barra}`} aria-hidden />
+              <span className={`absolute right-5 top-4 font-display text-5xl font-semibold ${p.numero}`} aria-hidden>
                 {i + 1}
               </span>
-              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-tasca-50 text-2xl ring-1 ring-tasca-100 dark:bg-tasca-900/40 dark:ring-tasca-900">
+              <span className={`flex h-12 w-12 items-center justify-center rounded-2xl text-2xl ring-1 ${p.icone}`}>
                 {p.emoji}
               </span>
               <h3 className="mt-4 text-lg font-semibold">{t(p.titulo)}</h3>
