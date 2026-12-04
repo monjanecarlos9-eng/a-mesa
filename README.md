@@ -455,7 +455,7 @@ O [render.yaml](render.yaml) cria os 3 serviços de uma vez: base de dados, API 
 
 <p align="center">
   <img src="client/public/logo.svg" alt="" width="48"><br>
-  <b>À Mesa</b> · © 2026 Carlos · Todos os direitos reservados<br>
+  <b>À Mesa</b> · © 2026 Carlos Monjane · Todos os direitos reservados<br>
   <sub>É proibido copiar, modificar, distribuir ou usar este projeto sem autorização escrita do autor. Ver <a href="LICENSE">LICENSE</a>.<br>
   As bibliotecas de código aberto usadas mantêm as suas próprias licenças.</sub>
 </p>

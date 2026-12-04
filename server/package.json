@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "description": "API do À Mesa — pedidos por QR code",
-  "author": "Carlos",
+  "author": "Carlos Monjane",
   "license": "SEE LICENSE IN ../LICENSE",
   "scripts": {
     "dev": "tsx watch src/index.ts",

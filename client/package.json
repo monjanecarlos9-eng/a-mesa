@@ -2,7 +2,7 @@
   "name": "a-mesa-client",
   "version": "1.0.0",
   "private": true,
-  "author": "Carlos",
+  "author": "Carlos Monjane",
   "license": "SEE LICENSE IN ../LICENSE",
   "type": "module",
   "scripts": {
