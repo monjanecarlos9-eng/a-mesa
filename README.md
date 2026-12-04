@@ -25,7 +25,7 @@
 <p align="center">
   <b>O cliente lê o QR code da mesa, escolhe os pratos e envia o pedido pelo telemóvel.<br>
   A cozinha recebe-o ao vivo, e o cliente acompanha cada passo até chegar à mesa.</b><br>
-  <sub>Demonstração com o restaurante fictício <i>Tasca do Zé</i> 🇵🇹</sub>
+  <sub>Demonstração com o restaurante fictício <i>Tasca do Zé</i></sub>
 </p>
 
 <p align="center">
