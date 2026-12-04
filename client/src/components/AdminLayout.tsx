@@ -30,7 +30,7 @@ export function AdminLayout({ titulo, acoes, children }: { titulo: string; acoes
                 to={l.para}
                 className={({ isActive }) =>
                   `whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-medium ${
-                    isActive ? 'bg-tasca-100 text-tasca-800 dark:bg-tasca-900/60 dark:text-tasca-100' : 'text-stone-600 hover:bg-stone-100 dark:text-stone-300 dark:hover:bg-stone-800'
+                    isActive ? 'bg-azulejo-100 text-azulejo-800 dark:bg-azulejo-900/60 dark:text-azulejo-100' : 'text-stone-600 hover:bg-stone-100 dark:text-stone-300 dark:hover:bg-stone-800'
                   }`
                 }
               >

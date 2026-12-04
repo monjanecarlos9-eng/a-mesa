@@ -82,7 +82,7 @@ export interface Utilizador {
 
 export const ESTADOS: { valor: Estado; rotulo: string; acao: string; cor: string }[] = [
   { valor: 'pendente', rotulo: 'Pendente', acao: 'Recebido', cor: 'bg-amber-500' },
-  { valor: 'em_preparacao', rotulo: 'Em preparação', acao: 'Começar a preparar', cor: 'bg-azulejo-500' },
+  { valor: 'em_preparacao', rotulo: 'Em preparação', acao: 'Começar a preparar', cor: 'bg-terracota-500' },
   { valor: 'pronto', rotulo: 'Pronto', acao: 'Marcar como pronto', cor: 'bg-emerald-500' },
   { valor: 'entregue', rotulo: 'Entregue', acao: 'Marcar como entregue', cor: 'bg-stone-400' },
 ];

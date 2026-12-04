@@ -42,7 +42,7 @@ export default function Login() {
         <Campo id="email" rotulo="Email" type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} />
         <Campo id="password" rotulo="Palavra-passe" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
         <div className="-mt-2 mb-4 text-right">
-          <Link to="/recuperar-senha" className="text-sm text-tasca-700 underline-offset-4 hover:underline dark:text-tasca-300">
+          <Link to="/recuperar-senha" className="text-sm text-azulejo-700 underline-offset-4 hover:underline dark:text-azulejo-300">
             Esqueci-me da palavra-passe
           </Link>
         </div>
@@ -54,7 +54,7 @@ export default function Login() {
 
       <p className="mt-5 text-center text-sm text-stone-500">
         Ainda não tens conta?{' '}
-        <Link to="/registar" className="font-medium text-tasca-700 underline-offset-4 hover:underline dark:text-tasca-300">
+        <Link to="/registar" className="font-medium text-azulejo-700 underline-offset-4 hover:underline dark:text-azulejo-300">
           Criar conta
         </Link>
       </p>

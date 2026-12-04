@@ -1,4 +1,4 @@
-/** Logótipo do restaurante. "claro" = texto branco, para pôr sobre o fundo terracota. */
+/** Logótipo do restaurante. "claro" = texto branco, para pôr sobre o fundo azul. */
 export function Logo({ pequeno = false, claro = false }: { pequeno?: boolean; claro?: boolean }) {
   return (
     <span className="inline-flex items-center gap-2.5">
@@ -6,7 +6,7 @@ export function Logo({ pequeno = false, claro = false }: { pequeno?: boolean; cl
       <span className="leading-tight">
         <span className={`block font-display font-semibold tracking-tight ${pequeno ? 'text-lg' : 'text-xl'} ${claro ? 'text-white' : ''}`}>Tasca do Zé</span>
         {!pequeno && (
-          <span className={`block text-xs ${claro ? 'text-tasca-100' : 'text-stone-500 dark:text-stone-400'}`}>Cozinha portuguesa desde 1987</span>
+          <span className={`block text-xs ${claro ? 'text-azulejo-100' : 'text-stone-500 dark:text-stone-400'}`}>Cozinha portuguesa desde 1987</span>
         )}
       </span>
     </span>

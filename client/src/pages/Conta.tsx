@@ -12,16 +12,16 @@ export function CartaoConta({ titulo, subtitulo, children }: { titulo: string; s
   return (
     <div className="min-h-screen lg:grid lg:grid-cols-[1fr_1.1fr]">
       {/* Painel da marca (só em ecrãs largos) */}
-      <aside className="fundo-tasca relative hidden overflow-hidden p-10 text-white lg:flex lg:flex-col lg:justify-between">
+      <aside className="fundo-marca relative hidden overflow-hidden p-10 text-white lg:flex lg:flex-col lg:justify-between">
         <div className="padrao-azulejo absolute inset-0" aria-hidden />
         <Link to="/" aria-label="Início" className="relative w-fit">
           <Logo claro />
         </Link>
         <div className="relative max-w-md">
           <p className="font-display text-4xl font-semibold leading-tight tracking-tight">Cada pedido, da mesa à cozinha, sem papel.</p>
-          <p className="mt-4 text-tasca-100">Área da equipa: cozinha ao vivo, menu, mesas e vendas.</p>
+          <p className="mt-4 text-azulejo-100">Área da equipa: cozinha ao vivo, menu, mesas e vendas.</p>
         </div>
-        <p className="relative text-sm text-tasca-200">🔒 Ligação protegida · sessões verificadas em cada pedido</p>
+        <p className="relative text-sm text-azulejo-200">🔒 Ligação protegida · sessões verificadas em cada pedido</p>
       </aside>
 
       <main className="relative flex min-h-screen flex-col items-center justify-center px-4 pb-20 pt-16">
@@ -176,7 +176,7 @@ export function Registar() {
       </form>
       <p className="mt-5 text-center text-sm text-stone-500">
         Já tens conta?{' '}
-        <Link to="/login" className="font-medium text-tasca-700 underline-offset-4 hover:underline dark:text-tasca-300">
+        <Link to="/login" className="font-medium text-azulejo-700 underline-offset-4 hover:underline dark:text-azulejo-300">
           Entrar
         </Link>
       </p>

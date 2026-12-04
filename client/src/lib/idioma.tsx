@@ -160,7 +160,7 @@ export function useIdioma() {
   return c;
 }
 
-/** "claro" = para pôr sobre o fundo terracota. */
+/** "claro" = para pôr sobre o fundo azul. */
 export function BotaoIdioma({ claro = false }: { claro?: boolean }) {
   const { idioma, alternar } = useIdioma();
   return (

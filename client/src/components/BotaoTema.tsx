@@ -1,6 +1,6 @@
 import { useTema } from '../lib/tema';
 
-/** "claro" = para pôr sobre o fundo terracota. */
+/** "claro" = para pôr sobre o fundo azul. */
 export function BotaoTema({ claro = false }: { claro?: boolean }) {
   const { escuro, alternar } = useTema();
   return (

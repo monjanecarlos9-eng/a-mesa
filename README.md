@@ -6,8 +6,8 @@
   <a href="https://github.com/monjanecarlos9-eng/a-mesa/actions/workflows/ci.yml"><img src="https://github.com/monjanecarlos9-eng/a-mesa/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <img src="https://img.shields.io/badge/testes-139%20a%20passar-2ea44f?style=flat-square" alt="139 testes">
   <img src="https://img.shields.io/badge/npm%20audit-0%20vulnerabilidades-2ea44f?style=flat-square" alt="0 vulnerabilidades">
-  <img src="https://img.shields.io/badge/idiomas-PT%20%7C%20EN-9a3a1d?style=flat-square" alt="PT e EN">
-  <img src="https://img.shields.io/badge/licen%C3%A7a-todos%20os%20direitos%20reservados-7c311e?style=flat-square" alt="Todos os direitos reservados">
+  <img src="https://img.shields.io/badge/idiomas-PT%20%7C%20EN-1f4580?style=flat-square" alt="PT e EN">
+  <img src="https://img.shields.io/badge/licen%C3%A7a-todos%20os%20direitos%20reservados-1d3b69?style=flat-square" alt="Todos os direitos reservados">
 </p>
 
 <p align="center">

@@ -305,7 +305,7 @@ function FormPrato({ prato, categorias, aoGuardar, aoErro }: { prato: Prato | nu
       </div>
 
       <label className="flex items-center gap-2 text-sm">
-        <input type="checkbox" checked={disponivel} onChange={(e) => setDisponivel(e.target.checked)} className="h-4 w-4 accent-tasca-700" />
+        <input type="checkbox" checked={disponivel} onChange={(e) => setDisponivel(e.target.checked)} className="h-4 w-4 accent-azulejo-700" />
         Disponível (desmarca para "esgotado")
       </label>
 

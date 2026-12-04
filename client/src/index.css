@@ -7,19 +7,7 @@
   --font-display: "Fraunces Variable", "Georgia", "Iowan Old Style", serif;
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
 
-  --color-tasca-50: #fdf5ef;
-  --color-tasca-100: #fae6d6;
-  --color-tasca-200: #f3c9a9;
-  --color-tasca-300: #eaa472;
-  --color-tasca-400: #df7b45;
-  --color-tasca-500: #d45f2a;
-  --color-tasca-600: #bb4a20;
-  --color-tasca-700: #9a3a1d;
-  --color-tasca-800: #7c311e;
-  --color-tasca-900: #652a1b;
-  --color-tasca-950: #3d170e;
-
-  /* Azul azulejo: a segunda cor da marca, ao lado da terracota */
+  /* Azul azulejo: a cor principal da marca */
   --color-azulejo-50: #eef4fb;
   --color-azulejo-100: #d9e6f6;
   --color-azulejo-200: #b6cdec;
@@ -32,19 +20,31 @@
   --color-azulejo-900: #1b3256;
   --color-azulejo-950: #121f37;
 
-  /* Neutros quentes (areia e café) em vez do cinzento frio: o site todo ganha calor,
-     e o modo escuro passa a castanho café em vez de preto */
-  --color-stone-50: #fbf8f4;
-  --color-stone-100: #f5efe8;
-  --color-stone-200: #ebe2d7;
-  --color-stone-300: #dacdbe;
-  --color-stone-400: #ab9c8e;
-  --color-stone-500: #807163;
-  --color-stone-600: #63564b;
-  --color-stone-700: #4d423a;
-  --color-stone-800: #362e29;
-  --color-stone-900: #251f1b;
-  --color-stone-950: #18130f;
+  /* Terracota: a segunda cor da marca (destaques e filtros) */
+  --color-terracota-50: #fdf5ef;
+  --color-terracota-100: #fae6d6;
+  --color-terracota-200: #f3c9a9;
+  --color-terracota-300: #eaa472;
+  --color-terracota-400: #df7b45;
+  --color-terracota-500: #d45f2a;
+  --color-terracota-600: #bb4a20;
+  --color-terracota-700: #9a3a1d;
+  --color-terracota-800: #7c311e;
+  --color-terracota-900: #652a1b;
+  --color-terracota-950: #3d170e;
+
+  /* Neutros: areia clara (fundo do tema claro) e azul-noite (tema escuro) */
+  --color-stone-50: #fafaf7;
+  --color-stone-100: #f2f1ec;
+  --color-stone-200: #e5e3dc;
+  --color-stone-300: #d2cfc6;
+  --color-stone-400: #9da1ab;
+  --color-stone-500: #6b7180;
+  --color-stone-600: #4e5565;
+  --color-stone-700: #384052;
+  --color-stone-800: #252d3d;
+  --color-stone-900: #18202e;
+  --color-stone-950: #0e1420;
 }
 
 html {
@@ -53,31 +53,31 @@ html {
 
 body {
   @apply bg-stone-50 font-sans text-stone-900 antialiased dark:bg-stone-950 dark:text-stone-100;
-  /* Luz quente muito suave no topo da página */
-  background-image: radial-gradient(1200px 500px at 50% -120px, rgb(250 230 214 / 0.55), transparent 70%);
+  /* Luz azul muito suave no topo da página */
+  background-image: radial-gradient(1200px 500px at 50% -120px, rgb(217 230 246 / 0.6), transparent 70%);
   background-repeat: no-repeat;
   font-feature-settings: "cv11", "ss01";
 }
 
 .dark body {
-  background-image: radial-gradient(1200px 500px at 50% -160px, rgb(154 58 29 / 0.22), transparent 70%);
+  background-image: radial-gradient(1200px 500px at 50% -160px, rgb(47 104 187 / 0.22), transparent 70%);
 }
 
 h1, h2, h3, .font-display {
   font-optical-sizing: auto;
 }
 
-/* Fundo terracota da marca (cabeçalhos e destaques) */
-@utility fundo-tasca {
-  background-color: #8f3419;
+/* Fundo azul da marca (cabeçalhos e destaques), como um painel de azulejos */
+@utility fundo-marca {
+  background-color: #1f4580;
   background-image:
-    radial-gradient(900px 400px at 85% 110%, rgb(232 140 70 / 0.55), transparent 60%),
-    linear-gradient(135deg, #4f1d12 0%, #8f3419 45%, #c4532a 85%, #db7a3c 100%);
+    radial-gradient(900px 400px at 85% 110%, rgb(90 150 230 / 0.5), transparent 60%),
+    linear-gradient(135deg, #0f2142 0%, #1f4580 45%, #2f68bb 85%, #4f8fd6 100%);
 }
 
-/* Padrão de azulejo português, em linha fina, para pôr por cima do fundo terracota */
+/* Padrão de azulejo português, em linha fina, para pôr por cima do fundo azul */
 @utility padrao-azulejo {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cg fill='none' stroke='%23fae6d6' stroke-opacity='0.14' stroke-width='1.5'%3E%3Crect width='80' height='80'/%3E%3Ccircle cx='40' cy='40' r='18'/%3E%3Cpath d='M40 10 52 40 40 70 28 40Z'/%3E%3Cpath d='M10 40 40 28 70 40 40 52Z'/%3E%3Ccircle r='12'/%3E%3Ccircle cx='80' r='12'/%3E%3Ccircle cy='80' r='12'/%3E%3Ccircle cx='80' cy='80' r='12'/%3E%3C/g%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cg fill='none' stroke='%23d9e6f6' stroke-opacity='0.15' stroke-width='1.5'%3E%3Crect width='80' height='80'/%3E%3Ccircle cx='40' cy='40' r='18'/%3E%3Cpath d='M40 10 52 40 40 70 28 40Z'/%3E%3Cpath d='M10 40 40 28 70 40 40 52Z'/%3E%3Ccircle r='12'/%3E%3Ccircle cx='80' r='12'/%3E%3Ccircle cy='80' r='12'/%3E%3Ccircle cx='80' cy='80' r='12'/%3E%3C/g%3E%3C/svg%3E");
   background-size: 80px 80px;
 }
 
@@ -86,8 +86,8 @@ h1, h2, h3, .font-display {
     disabled:cursor-not-allowed disabled:opacity-50;
 }
 @utility botao-primario {
-  @apply botao bg-linear-to-b from-tasca-600 to-tasca-700 text-white shadow-sm shadow-tasca-900/30 ring-1 ring-inset ring-white/10
-    hover:from-tasca-700 hover:to-tasca-800 hover:shadow-md active:scale-[0.98];
+  @apply botao bg-linear-to-b from-azulejo-600 to-azulejo-700 text-white shadow-sm shadow-azulejo-900/30 ring-1 ring-inset ring-white/10
+    hover:from-azulejo-700 hover:to-azulejo-800 hover:shadow-md active:scale-[0.98];
 }
 @utility botao-secundario {
   @apply botao border border-stone-300 bg-white text-stone-800 hover:bg-stone-100
@@ -98,11 +98,11 @@ h1, h2, h3, .font-display {
 }
 @utility campo {
   @apply w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-sm outline-none transition
-    focus:border-tasca-500 focus:ring-2 focus:ring-tasca-500/25
+    focus:border-azulejo-500 focus:ring-2 focus:ring-azulejo-500/25
     dark:border-stone-700 dark:bg-stone-900;
 }
 @utility cartao {
-  @apply rounded-2xl border border-stone-200/80 bg-white shadow-[0_1px_2px_rgb(0_0_0/0.04),0_10px_30px_-16px_rgb(101_42_27/0.18)]
+  @apply rounded-2xl border border-stone-200/80 bg-white shadow-[0_1px_2px_rgb(0_0_0/0.04),0_10px_30px_-16px_rgb(15_33_66/0.18)]
     dark:border-stone-800 dark:bg-stone-900 dark:shadow-none;
 }
 

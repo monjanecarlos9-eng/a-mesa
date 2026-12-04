@@ -164,8 +164,8 @@ export default function MenuMesa({ convidado = false }: { convidado?: boolean })
   const chip = (ativo: boolean) =>
     `whitespace-nowrap rounded-full border px-3 py-1 text-sm font-medium transition ${
       ativo
-        ? 'border-azulejo-600 bg-azulejo-600 text-white shadow-sm shadow-azulejo-900/20'
-        : 'border-stone-300 bg-white hover:border-azulejo-400 hover:text-azulejo-700 dark:border-stone-700 dark:bg-stone-900 dark:hover:text-azulejo-300'
+        ? 'border-terracota-600 bg-terracota-600 text-white shadow-sm shadow-terracota-900/20'
+        : 'border-stone-300 bg-white hover:border-terracota-400 hover:text-terracota-700 dark:border-stone-700 dark:bg-stone-900 dark:hover:text-terracota-300'
     }`;
 
   return (
@@ -179,7 +179,7 @@ export default function MenuMesa({ convidado = false }: { convidado?: boolean })
           </Link>
           <div className="flex items-center gap-1">
             {mesa ? (
-              <span className="rounded-full bg-linear-to-b from-tasca-600 to-tasca-700 px-3 py-1 text-sm font-bold text-white shadow-sm shadow-tasca-900/25">
+              <span className="rounded-full bg-linear-to-b from-azulejo-600 to-azulejo-700 px-3 py-1 text-sm font-bold text-white shadow-sm shadow-azulejo-900/25">
                 {t('mesa')} {mesa.numero}
               </span>
             ) : (
@@ -196,8 +196,8 @@ export default function MenuMesa({ convidado = false }: { convidado?: boolean })
               onClick={() => irParaCategoria(c.id)}
               className={`whitespace-nowrap rounded-full border px-3.5 py-1.5 text-sm font-medium transition ${
                 categoriaAtiva === c.id
-                  ? 'border-tasca-700 bg-linear-to-b from-tasca-600 to-tasca-700 text-white shadow-sm shadow-tasca-900/25'
-                  : 'border-stone-300 bg-white hover:border-tasca-400 hover:text-tasca-700 dark:border-stone-700 dark:bg-stone-900 dark:hover:text-tasca-300'
+                  ? 'border-azulejo-700 bg-linear-to-b from-azulejo-600 to-azulejo-700 text-white shadow-sm shadow-azulejo-900/25'
+                  : 'border-stone-300 bg-white hover:border-azulejo-400 hover:text-azulejo-700 dark:border-stone-700 dark:bg-stone-900 dark:hover:text-azulejo-300'
               }`}
             >
               {traduzir(c.nome, c.nomeEn)}
@@ -224,19 +224,19 @@ export default function MenuMesa({ convidado = false }: { convidado?: boolean })
       </header>
 
       <main className="mx-auto max-w-3xl px-4">
-        <section className="fundo-tasca relative mt-4 overflow-hidden rounded-3xl px-5 py-6 text-white shadow-lg shadow-tasca-900/20">
+        <section className="fundo-marca relative mt-4 overflow-hidden rounded-3xl px-5 py-6 text-white shadow-lg shadow-azulejo-900/20">
           <div className="padrao-azulejo absolute inset-0" aria-hidden />
           <div className="relative">
-            <p className="text-xs font-semibold uppercase tracking-widest text-tasca-100">
+            <p className="text-xs font-semibold uppercase tracking-widest text-azulejo-100">
               {mesa ? `${t('mesa')} ${mesa.numero}` : t('convidado')}
             </p>
             <h1 className="mt-1 font-display text-3xl font-semibold tracking-tight">Tasca do Zé</h1>
-            <p className="mt-1 text-sm text-tasca-100">{t('heroMenu')}</p>
+            <p className="mt-1 text-sm text-azulejo-100">{t('heroMenu')}</p>
           </div>
         </section>
 
         {convidado && (
-          <div className="my-4 rounded-2xl border border-tasca-200 bg-tasca-50 p-4 text-sm dark:border-tasca-900 dark:bg-tasca-900/30">
+          <div className="my-4 rounded-2xl border border-azulejo-200 bg-azulejo-50 p-4 text-sm dark:border-azulejo-900 dark:bg-azulejo-900/30">
             <p className="font-semibold">{t('avisoConvidado')}</p>
             <p className="mt-0.5 text-stone-600 dark:text-stone-300">{t('avisoConvidado2')}</p>
           </div>
@@ -266,9 +266,9 @@ export default function MenuMesa({ convidado = false }: { convidado?: boolean })
 
         {menuFiltrado.map((c) => (
           <section key={c.id} id={`categoria-${c.id}`} className="scroll-mt-40 pt-4">
-            <h2 className="mb-3 flex items-center gap-3 font-display text-2xl font-semibold tracking-tight text-tasca-800 dark:text-tasca-300">
+            <h2 className="mb-3 flex items-center gap-3 font-display text-2xl font-semibold tracking-tight text-azulejo-800 dark:text-azulejo-300">
               {traduzir(c.nome, c.nomeEn)}
-              <span className="h-px flex-1 bg-linear-to-r from-tasca-200 to-transparent dark:from-tasca-900" aria-hidden />
+              <span className="h-px flex-1 bg-linear-to-r from-azulejo-200 to-transparent dark:from-azulejo-900" aria-hidden />
             </h2>
             <ul className="grid gap-3">
               {c.pratos.map((p) => (
@@ -276,7 +276,7 @@ export default function MenuMesa({ convidado = false }: { convidado?: boolean })
                   <button
                     disabled={!p.disponivel}
                     onClick={() => setPratoAberto(p)}
-                    className="cartao flex w-full items-stretch gap-3 overflow-hidden p-0 text-left transition duration-200 hover:-translate-y-0.5 hover:border-tasca-300 hover:shadow-[0_14px_34px_-18px_rgb(101_42_27/0.35)] disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-55"
+                    className="cartao flex w-full items-stretch gap-3 overflow-hidden p-0 text-left transition duration-200 hover:-translate-y-0.5 hover:border-azulejo-300 hover:shadow-[0_14px_34px_-18px_rgb(15_33_66/0.35)] disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-55"
                   >
                     <div className="min-w-0 flex-1 p-3.5">
                       <div className="flex items-start gap-2">
@@ -289,14 +289,14 @@ export default function MenuMesa({ convidado = false }: { convidado?: boolean })
                       </div>
                       {p.descricao && <p className="mt-1 line-clamp-2 text-sm text-stone-500 dark:text-stone-400">{traduzir(p.descricao, p.descricaoEn)}</p>}
                       <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1">
-                        <span className="font-bold text-tasca-700 dark:text-tasca-300">{formatarPreco(p.preco)}</span>
+                        <span className="font-bold text-azulejo-700 dark:text-azulejo-300">{formatarPreco(p.preco)}</span>
                         <Etiquetas prato={p} />
                       </div>
                     </div>
                     <div className="relative w-28 shrink-0 sm:w-36">
                       <ImagemPrato url={p.imagemUrl} nome={p.nome} className="h-full min-h-28 w-full" />
                       {p.disponivel && !convidado && (
-                        <span className="absolute bottom-2 right-2 flex h-8 w-8 items-center justify-center rounded-full bg-white text-xl font-bold text-tasca-700 shadow dark:bg-stone-900">
+                        <span className="absolute bottom-2 right-2 flex h-8 w-8 items-center justify-center rounded-full bg-white text-xl font-bold text-azulejo-700 shadow dark:bg-stone-900">
                           +
                         </span>
                       )}
@@ -463,7 +463,7 @@ function EscolherPrato({
           </div>
           {prato.descricao && <p className="mt-1 text-stone-600 dark:text-stone-300">{traduzir(prato.descricao, prato.descricaoEn)}</p>}
           <div className="mt-2 flex flex-wrap items-center gap-2">
-            <span className="text-lg font-bold text-tasca-700 dark:text-tasca-300">{formatarPreco(prato.preco)}</span>
+            <span className="text-lg font-bold text-azulejo-700 dark:text-azulejo-300">{formatarPreco(prato.preco)}</span>
             <Etiquetas prato={prato} />
           </div>
 
@@ -483,7 +483,7 @@ function EscolherPrato({
           </div>
 
           {aoAdicionar === null ? (
-            <p className="mt-5 rounded-xl bg-tasca-50 p-3 text-center text-sm text-stone-600 dark:bg-tasca-900/30 dark:text-stone-300">{t('paraPedir')}</p>
+            <p className="mt-5 rounded-xl bg-azulejo-50 p-3 text-center text-sm text-stone-600 dark:bg-azulejo-900/30 dark:text-stone-300">{t('paraPedir')}</p>
           ) : (
             <>
               <label className="mt-5 block text-sm font-medium" htmlFor="obs">

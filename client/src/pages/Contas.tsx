@@ -157,7 +157,7 @@ export default function Contas() {
                 </dl>
 
                 {c.porEntregar > 0 && (
-                  <p className="mt-3 rounded-lg bg-azulejo-50 px-3 py-2 text-xs font-medium text-azulejo-900 dark:bg-azulejo-950 dark:text-azulejo-200">
+                  <p className="mt-3 rounded-lg bg-terracota-50 px-3 py-2 text-xs font-medium text-terracota-900 dark:bg-terracota-950 dark:text-terracota-200">
                     👨‍🍳 {c.porEntregar} {c.porEntregar === 1 ? 'pedido ainda por entregar' : 'pedidos ainda por entregar'}
                   </p>
                 )}
@@ -261,8 +261,8 @@ function FecharConta({ conta, aoFechar }: { conta: ContaMesa; aoFechar: (total: 
                 onClick={() => setMetodo(m.valor)}
                 className={`rounded-xl border-2 px-2 py-3 text-sm font-semibold transition ${
                   metodo === m.valor
-                    ? 'border-tasca-600 bg-tasca-50 text-tasca-800 dark:bg-tasca-900/40 dark:text-tasca-100'
-                    : 'border-stone-200 hover:border-tasca-300 dark:border-stone-700'
+                    ? 'border-azulejo-600 bg-azulejo-50 text-azulejo-800 dark:bg-azulejo-900/40 dark:text-azulejo-100'
+                    : 'border-stone-200 hover:border-azulejo-300 dark:border-stone-700'
                 }`}
               >
                 <span className="block text-xl">{m.emoji}</span>
@@ -290,7 +290,7 @@ function FecharConta({ conta, aoFechar }: { conta: ContaMesa; aoFechar: (total: 
       )}
 
       {bloqueado && (
-        <p className="mt-4 rounded-xl bg-azulejo-50 p-3 text-sm text-azulejo-900 dark:bg-azulejo-950 dark:text-azulejo-200">
+        <p className="mt-4 rounded-xl bg-terracota-50 p-3 text-sm text-terracota-900 dark:bg-terracota-950 dark:text-terracota-200">
           👨‍🍳 Ainda há {conta.porEntregar === 1 ? '1 pedido' : `${conta.porEntregar} pedidos`} por entregar. Entrega-os na cozinha antes de fechar a conta.
         </p>
       )}

@@ -198,14 +198,14 @@ function ContaDaMesa({ conta, token, aoMudar }: { conta: ContaMesa; token: strin
 
   return (
     <section className="cartao mt-6 overflow-hidden" aria-labelledby="titulo-conta">
-      <div className="fundo-tasca relative px-5 py-4 text-white">
+      <div className="fundo-marca relative px-5 py-4 text-white">
         <div className="padrao-azulejo absolute inset-0" aria-hidden />
         <div className="relative flex items-end justify-between gap-3">
           <div>
             <h2 id="titulo-conta" className="font-display text-xl font-semibold">
               🧾 {t('contaDaMesa')} · {t('mesa')} {conta.mesa.numero}
             </h2>
-            <p className="text-xs text-tasca-100">{t('contaDaMesaAjuda')}</p>
+            <p className="text-xs text-azulejo-100">{t('contaDaMesaAjuda')}</p>
           </div>
         </div>
       </div>
@@ -247,7 +247,7 @@ function ContaDaMesa({ conta, token, aoMudar }: { conta: ContaMesa; token: strin
                   </button>
                 </div>
               </div>
-              <p className="mt-3 text-center text-2xl font-bold tabular-nums text-tasca-700 dark:text-tasca-300">
+              <p className="mt-3 text-center text-2xl font-bold tabular-nums text-azulejo-700 dark:text-azulejo-300">
                 {partes.map((g) => (
                   <span key={g.valor} className="block">
                     {partes.length > 1 && <span className="text-sm font-semibold text-stone-500">{g.vezes} × </span>}
@@ -323,7 +323,7 @@ function Pagamento({ pedido, token, aoPagar }: { pedido: Pedido; token: string; 
   }
 
   const separador = (ativo: boolean) =>
-    `flex-1 rounded-xl border-2 px-3 py-3 text-sm font-bold transition ${ativo ? 'border-tasca-600 bg-tasca-50 dark:bg-tasca-900/30' : 'border-stone-200 dark:border-stone-700'}`;
+    `flex-1 rounded-xl border-2 px-3 py-3 text-sm font-bold transition ${ativo ? 'border-azulejo-600 bg-azulejo-50 dark:bg-azulejo-900/30' : 'border-stone-200 dark:border-stone-700'}`;
 
   return (
     <form onSubmit={submeter}>
@@ -340,7 +340,7 @@ function Pagamento({ pedido, token, aoPagar }: { pedido: Pedido; token: string; 
 
       {fase === 'aguardar' ? (
         <div className="py-6 text-center">
-          <div className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-stone-200 border-t-tasca-600" />
+          <div className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-stone-200 border-t-azulejo-600" />
           <p className="mt-3 text-sm text-stone-600 dark:text-stone-300">{metodo === 'mbway' ? t('aguardarMbway') : t('aProcessar')}</p>
         </div>
       ) : (

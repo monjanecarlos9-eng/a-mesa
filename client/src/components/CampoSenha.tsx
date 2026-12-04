@@ -20,7 +20,7 @@ export function CampoSenha({ className = '', ...props }: Omit<InputHTMLAttribute
       <button
         type="button"
         onClick={() => setVisivel((v) => !v)}
-        className="absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r-xl text-stone-500 hover:text-stone-800 focus-visible:outline-2 focus-visible:outline-tasca-500 dark:hover:text-stone-200"
+        className="absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r-xl text-stone-500 hover:text-stone-800 focus-visible:outline-2 focus-visible:outline-azulejo-500 dark:hover:text-stone-200"
         aria-label={visivel ? 'Ocultar palavra-passe' : 'Mostrar palavra-passe'}
         aria-pressed={visivel}
         title={visivel ? 'Ocultar palavra-passe' : 'Mostrar palavra-passe'}

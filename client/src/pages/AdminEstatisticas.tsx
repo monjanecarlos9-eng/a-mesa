@@ -56,7 +56,7 @@ export default function AdminEstatisticas() {
                 {dados.ultimos7Dias.map((d) => (
                   <div key={d.dia} className="flex h-full flex-1 flex-col items-center justify-end gap-1" title={`${d.pedidos} pedidos`}>
                     <span className="text-[11px] tabular-nums text-stone-500">{Math.round(d.faturacao)} €</span>
-                    <div className="w-full max-w-12 rounded-t-md bg-tasca-600 transition-all dark:bg-tasca-500" style={{ height: `${(d.faturacao / maxDia) * 80}%`, minHeight: 2 }} />
+                    <div className="w-full max-w-12 rounded-t-md bg-azulejo-600 transition-all dark:bg-azulejo-500" style={{ height: `${(d.faturacao / maxDia) * 80}%`, minHeight: 2 }} />
                     <span className="whitespace-nowrap text-xs capitalize text-stone-500">{nomeDia(d.dia)}</span>
                   </div>
                 ))}
@@ -80,7 +80,7 @@ export default function AdminEstatisticas() {
                         </span>
                       </div>
                       <div className="h-2 rounded-full bg-stone-100 dark:bg-stone-800">
-                        <div className="h-2 rounded-full bg-tasca-600 dark:bg-tasca-500" style={{ width: `${(p.quantidade / maxPrato) * 100}%` }} />
+                        <div className="h-2 rounded-full bg-azulejo-600 dark:bg-azulejo-500" style={{ width: `${(p.quantidade / maxPrato) * 100}%` }} />
                       </div>
                     </li>
                   ))}
@@ -96,8 +96,8 @@ export default function AdminEstatisticas() {
 
 function Indicador({ rotulo, valor, destaque = false }: { rotulo: string; valor: string; destaque?: boolean }) {
   return (
-    <div className={`rounded-2xl p-4 ${destaque ? 'bg-tasca-700 text-white' : 'cartao'}`}>
-      <p className={`text-sm ${destaque ? 'text-tasca-100' : 'text-stone-500'}`}>{rotulo}</p>
+    <div className={`rounded-2xl p-4 ${destaque ? 'bg-azulejo-700 text-white' : 'cartao'}`}>
+      <p className={`text-sm ${destaque ? 'text-azulejo-100' : 'text-stone-500'}`}>{rotulo}</p>
       <p className="mt-1 text-2xl font-bold tabular-nums">{valor}</p>
     </div>
   );

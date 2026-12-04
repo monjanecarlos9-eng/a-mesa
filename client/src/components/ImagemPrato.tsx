@@ -16,8 +16,8 @@ const EMOJIS: [RegExp, string][] = [
 
 /** Tons suaves da paleta (terracota, azulejo, azeitona, mostarda, rosa) para os pratos sem foto. */
 const FUNDOS = [
-  'from-tasca-50 to-tasca-200 dark:from-tasca-900/70 dark:to-stone-800',
   'from-azulejo-50 to-azulejo-200 dark:from-azulejo-900/70 dark:to-stone-800',
+  'from-terracota-50 to-terracota-200 dark:from-terracota-900/70 dark:to-stone-800',
   'from-lime-50 to-lime-200/70 dark:from-lime-950/60 dark:to-stone-800',
   'from-amber-50 to-amber-200 dark:from-amber-950/60 dark:to-stone-800',
   'from-rose-50 to-rose-200 dark:from-rose-950/60 dark:to-stone-800',
