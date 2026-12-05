@@ -29,9 +29,16 @@ declare global {
   }
 }
 
-export function assinarToken(u: { id: number; sessaoVersao: number }): string {
+/**
+ * Duração da sessão. A cozinha tem um ecrã ligado o dia todo: 30 dias para não voltar ao login a meio do serviço
+ * (a conta da cozinha não mexe no menu, nos preços nem na equipa). O admin fica com 12 h.
+ * Mudar a senha, o papel ou suspender a conta termina a sessão na hora, seja qual for a duração.
+ */
+export const DURACAO_SESSAO: Record<Papel, string> = { cozinha: '30d', admin: '12h' };
+
+export function assinarToken(u: { id: number; sessaoVersao: number; papel: Papel }): string {
   return jwt.sign({ sub: String(u.id), v: u.sessaoVersao }, env.JWT_SECRET, {
-    expiresIn: '12h',
+    expiresIn: DURACAO_SESSAO[u.papel] as jwt.SignOptions['expiresIn'],
     algorithm: 'HS256',
     jwtid: crypto.randomUUID(),
   });

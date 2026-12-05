@@ -33,6 +33,14 @@ ok((await api('/auth/eu', { token: sessaoA })).s === 401, 'depois do logout, o t
 ok((await api('/auth/eu', { token: sessaoB })).s === 200, 'o logout num aparelho não termina as outras sessões da conta');
 ok((await api('/auth/sair', { method: 'POST' })).s === 401, 'logout sem sessão → 401');
 
+// Duração da sessão: o ecrã da cozinha fica ligado o dia todo; o admin tem sessões curtas
+const duracaoHoras = (t) => {
+  const { iat, exp } = JSON.parse(Buffer.from(t.split('.')[1], 'base64url').toString());
+  return (exp - iat) / 3600;
+};
+ok(duracaoHoras(coz) === 30 * 24, 'a sessão da cozinha dura 30 dias (ecrã sempre ligado)');
+ok(duracaoHoras(admin) === 12, 'a sessão do admin continua a durar só 12 horas');
+
 // Criar conta
 const email = `ana${Date.now()}@teste.pt`;
 ok((await api('/auth/registar', { method: 'POST', body: { nome: 'Ana', email, password: 'curta' } })).s === 400, 'senha curta recusada');

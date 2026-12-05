@@ -11,6 +11,7 @@ import { BotaoTema } from '../components/BotaoTema';
 import { useAvisos } from '../components/Aviso';
 import { Modal } from '../components/Modal';
 import { MudarSenha } from './AdminEquipa';
+import { useEcraInteiro, useEcraSempreLigado, usePreferencia } from '../lib/ecraCozinha';
 
 const MAX_ENTREGUES = 12;
 
@@ -63,8 +64,26 @@ export default function Cozinha() {
   const [chamadas, setChamadas] = useState<Chamada[]>([]);
   const [agora, setAgora] = useState(Date.now());
   const [contaAberta, setContaAberta] = useState(false);
+  const [jaLigou, setJaLigou] = useState(false);
   const somRef = useRef(false);
   somRef.current = somAtivo;
+
+  // Ecrã da cozinha: fica ligado, lembra-se do som e do tamanho da letra
+  const ecraSempreLigado = useEcraSempreLigado();
+  const [ecraInteiro, alternarEcraInteiro] = useEcraInteiro();
+  const [letraGrande, setLetraGrande] = usePreferencia('cozinha:letra-grande');
+  const [querSom, setQuerSom] = usePreferencia('cozinha:som');
+
+  // O browser só deixa tocar som depois de um toque no ecrã: se o som estava ligado ontem,
+  // liga-o sozinho ao primeiro toque, sem ser preciso procurar o botão.
+  useEffect(() => {
+    if (!querSom || somAtivo) return;
+    const aoTocar = () => {
+      ativarSom().then((ok) => setSomAtivo(ok));
+    };
+    window.addEventListener('pointerdown', aoTocar, { once: true });
+    return () => window.removeEventListener('pointerdown', aoTocar);
+  }, [querSom, somAtivo]);
 
   const carregar = useCallback(() => {
     api<Pedido[]>('/pedidos')
@@ -76,8 +95,14 @@ export default function Cozinha() {
     const socket = criarSocket(token);
     socket.on('connect', () => {
       setLigado(true);
+      setJaLigou(true);
       carregar(); // ressincroniza depois de uma quebra de ligação
     });
+    // Quando a internet volta, tenta religar logo (sem esperar pela próxima tentativa automática)
+    const aoVoltarInternet = () => {
+      if (!socket.connected) socket.connect();
+    };
+    window.addEventListener('online', aoVoltarInternet);
     socket.on('disconnect', (motivo) => {
       setLigado(false);
       // O servidor cortou a ligação de propósito (conta suspensa, papel ou senha alterados).
@@ -108,6 +133,7 @@ export default function Cozinha() {
       if (somRef.current) tocarAviso([660, 660, 660]);
     });
     return () => {
+      window.removeEventListener('online', aoVoltarInternet);
       socket.disconnect();
     };
   }, [token, carregar, mostrar]);
@@ -130,11 +156,23 @@ export default function Cozinha() {
   }
 
   async function alternarSom() {
-    if (somAtivo) return setSomAtivo(false);
+    if (somAtivo) {
+      setSomAtivo(false);
+      setQuerSom(false);
+      return;
+    }
     const ok = await ativarSom();
     setSomAtivo(ok);
+    setQuerSom(ok);
     if (ok) tocarAviso();
   }
+
+  const botaoFerramenta = (ativo: boolean) =>
+    `botao py-1.5! ring-1 ${
+      ativo
+        ? 'bg-azulejo-50 text-azulejo-800 ring-azulejo-200 dark:bg-azulejo-900/50 dark:text-azulejo-100 dark:ring-azulejo-800'
+        : 'bg-white text-stone-700 ring-stone-300 hover:bg-stone-100 dark:bg-stone-900 dark:text-stone-200 dark:ring-stone-700 dark:hover:bg-stone-800'
+    }`;
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -152,9 +190,25 @@ export default function Cozinha() {
             <span className={`h-2 w-2 rounded-full ${ligado ? 'animate-pulse bg-emerald-500' : 'bg-red-500'}`} />
             {ligado ? 'Ao vivo' : 'Sem ligação'}
           </span>
-          <div className="ml-auto flex items-center gap-2">
-            <button onClick={alternarSom} className={somAtivo ? 'botao-secundario py-1.5!' : 'botao-primario animate-pulse py-1.5!'}>
+          {ecraSempreLigado && (
+            <span className="hidden rounded-full bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-800 lg:inline dark:bg-amber-950 dark:text-amber-200" title="Este ecrã não se apaga sozinho enquanto a cozinha estiver aberta">
+              ☀️ Ecrã sempre ligado
+            </span>
+          )}
+          <div className="ml-auto flex flex-wrap items-center gap-2">
+            <button
+              onClick={alternarSom}
+              className={somAtivo ? botaoFerramenta(true) : 'botao-primario animate-pulse py-1.5!'}
+              title={somAtivo ? 'Desligar o som dos avisos' : 'Ligar o som dos avisos (pedidos novos, chamadas, contas)'}
+            >
               {somAtivo ? '🔔 Som ligado' : '🔕 Ativar som'}
+            </button>
+            <button onClick={() => setLetraGrande(!letraGrande)} className={botaoFerramenta(letraGrande)} aria-pressed={letraGrande} title="Letra maior, para ler o ecrã à distância">
+              <span className="font-display text-base leading-none">A</span>
+              <span className="font-display text-lg leading-none">A</span> Letra grande
+            </button>
+            <button onClick={alternarEcraInteiro} className={botaoFerramenta(ecraInteiro)} aria-pressed={ecraInteiro} title="Esconder a barra do browser">
+              {ecraInteiro ? '🗗 Sair do ecrã inteiro' : '⛶ Ecrã inteiro'}
             </button>
             <Link to="/contas" className="botao-secundario py-1.5!">
               🧾 Contas
@@ -180,6 +234,17 @@ export default function Cozinha() {
           </div>
         </div>
 
+        {jaLigou && !ligado && (
+          <div className="flex items-center justify-center gap-3 bg-red-600 px-4 py-3 text-center font-semibold text-white" role="alert">
+            <span className="h-3 w-3 animate-ping rounded-full bg-white" aria-hidden />
+            ⚠️ Sem ligação ao servidor: os pedidos novos podem não aparecer. A tentar religar…
+          </div>
+        )}
+        {querSom && !somAtivo && (
+          <div className="bg-azulejo-700 px-4 py-2 text-center text-sm font-semibold text-white">
+            🔔 Toque em qualquer sítio do ecrã para ligar o som dos avisos
+          </div>
+        )}
         {chamadas.length > 0 && (
           <div className="flex flex-wrap gap-2 bg-amber-100 px-4 py-2 dark:bg-amber-950">
             {chamadas.map((c) => (
@@ -196,7 +261,7 @@ export default function Cozinha() {
         )}
       </header>
 
-      <main className="grid flex-1 gap-3 overflow-x-auto p-3 md:grid-cols-2 xl:grid-cols-4">
+      <main className="grid flex-1 gap-3 overflow-x-auto p-3 md:grid-cols-2 xl:grid-cols-4" style={{ zoom: letraGrande ? 1.25 : undefined }}>
         {ESTADOS.map((coluna) => {
           let lista = pedidos.filter((p) => p.estado === coluna.valor);
           if (coluna.valor === 'entregue') lista = lista.slice(-MAX_ENTREGUES).reverse();
