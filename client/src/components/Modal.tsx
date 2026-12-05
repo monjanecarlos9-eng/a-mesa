@@ -15,19 +15,25 @@ export function Modal({ aberto, aoFechar, titulo, children }: { aberto: boolean;
 
   if (!aberto) return null;
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 sm:items-center sm:p-4" onClick={aoFechar}>
+    <div className="animar-fundo fixed inset-0 z-50 flex items-end justify-center bg-stone-950/50 backdrop-blur-[3px] sm:items-center sm:p-4" onClick={aoFechar}>
       <div
         role="dialog"
         aria-modal="true"
         aria-label={titulo}
-        className="animar-subir max-h-[92vh] w-full overflow-y-auto rounded-t-3xl bg-white p-5 shadow-xl sm:max-w-lg sm:rounded-3xl dark:bg-stone-900"
+        className="animar-subir max-h-[92vh] w-full overflow-y-auto rounded-t-[1.75rem] bg-white p-5 shadow-2xl shadow-stone-950/30 ring-1 ring-stone-900/5 sm:max-w-lg sm:rounded-[1.75rem] sm:p-6 dark:bg-stone-900 dark:ring-white/10"
         onClick={(e) => e.stopPropagation()}
       >
+        {/* Pega para arrastar, como nas apps (só no telemóvel) */}
+        <div className="mx-auto -mt-1 mb-3 h-1.5 w-10 rounded-full bg-stone-200 sm:hidden dark:bg-stone-700" aria-hidden />
         {titulo && (
           <div className="mb-4 flex items-center justify-between gap-4">
-            <h2 className="font-display text-xl font-bold">{titulo}</h2>
-            <button onClick={aoFechar} className="rounded-full p-1.5 text-xl leading-none hover:bg-stone-100 dark:hover:bg-stone-800" aria-label="Fechar">
-              ×
+            <h2 className="font-display text-xl font-semibold tracking-tight">{titulo}</h2>
+            <button
+              onClick={aoFechar}
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-stone-100 text-lg leading-none text-stone-500 transition hover:bg-stone-200 hover:text-stone-800 dark:bg-stone-800 dark:hover:bg-stone-700 dark:hover:text-stone-100"
+              aria-label="Fechar"
+            >
+              ✕
             </button>
           </div>
         )}

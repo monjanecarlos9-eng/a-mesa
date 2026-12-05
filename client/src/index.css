@@ -121,3 +121,72 @@ h1, h2, h3, .font-display {
 .animar-subir {
   animation: subir 0.25s ease-out;
 }
+
+/* ---------- Acabamentos ---------- */
+
+::selection {
+  background: rgb(47 104 187 / 0.22);
+}
+
+/* Contorno visível só para quem navega com o teclado */
+a:focus-visible,
+button:focus-visible,
+[role="radio"]:focus-visible {
+  outline: 2px solid var(--color-azulejo-500);
+  outline-offset: 2px;
+}
+
+html {
+  scrollbar-color: var(--color-stone-300) transparent;
+}
+.dark {
+  scrollbar-color: var(--color-stone-700) transparent;
+}
+
+/* Entrada suave do conteúdo das páginas */
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.animar-pagina {
+  animation: aparecer 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Janelas: o fundo escurece devagar; no computador a janela cresce, no telemóvel sobe */
+@keyframes desvanecer {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.animar-fundo {
+  animation: desvanecer 0.2s ease-out;
+}
+@keyframes crescer {
+  from { opacity: 0; transform: translateY(10px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+@media (min-width: 640px) {
+  .animar-subir {
+    animation: crescer 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+}
+
+/* Barras dos gráficos a crescer */
+@keyframes crescer-barra {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+.animar-barra {
+  transform-origin: bottom;
+  animation: crescer-barra 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Quem pediu menos animações no sistema não as vê */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

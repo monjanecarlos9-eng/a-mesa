@@ -14,11 +14,36 @@ import { MudarSenha } from './AdminEquipa';
 
 const MAX_ENTREGUES = 12;
 
-const CORES_COLUNA: Record<Estado, string> = {
-  pendente: 'border-t-amber-500',
-  em_preparacao: 'border-t-terracota-500',
-  pronto: 'border-t-emerald-500',
-  entregue: 'border-t-stone-400',
+/** Cor de cada estado: o fundo da coluna, a barra do cartão e o botão que leva a esse estado. */
+const ESTILO: Record<Estado, { emoji: string; coluna: string; contador: string; barra: string; botao: string }> = {
+  pendente: {
+    emoji: '📨',
+    coluna: 'bg-amber-50/70 ring-amber-200/70 dark:bg-amber-950/20 dark:ring-amber-900/40',
+    contador: 'bg-amber-500 text-white',
+    barra: 'bg-amber-400',
+    botao: 'from-amber-500 to-amber-600',
+  },
+  em_preparacao: {
+    emoji: '👨‍🍳',
+    coluna: 'bg-terracota-50/70 ring-terracota-200/70 dark:bg-terracota-950/20 dark:ring-terracota-900/40',
+    contador: 'bg-terracota-500 text-white',
+    barra: 'bg-terracota-500',
+    botao: 'from-terracota-500 to-terracota-600',
+  },
+  pronto: {
+    emoji: '🛎️',
+    coluna: 'bg-emerald-50/70 ring-emerald-200/70 dark:bg-emerald-950/20 dark:ring-emerald-900/40',
+    contador: 'bg-emerald-600 text-white',
+    barra: 'bg-emerald-500',
+    botao: 'from-emerald-500 to-emerald-600',
+  },
+  entregue: {
+    emoji: '✅',
+    coluna: 'bg-stone-100/80 ring-stone-200 dark:bg-stone-900/50 dark:ring-stone-800',
+    contador: 'bg-stone-500 text-white',
+    barra: 'bg-stone-300 dark:bg-stone-600',
+    botao: 'from-azulejo-600 to-azulejo-700',
+  },
 };
 
 interface Chamada {
@@ -114,11 +139,16 @@ export default function Cozinha() {
   return (
     <div className="flex min-h-screen flex-col">
       {avisos}
-      <header className="border-b border-stone-200 bg-white dark:border-stone-800 dark:bg-stone-900">
+      <header className="border-b border-stone-200/80 bg-white/90 backdrop-blur-md dark:border-stone-800 dark:bg-stone-900/90">
+        <div className="fundo-marca h-1" aria-hidden />
         <div className="flex flex-wrap items-center gap-3 px-4 py-3">
           <Logo pequeno />
-          <h1 className="font-display text-xl font-bold text-stone-500">· Cozinha</h1>
-          <span className={`flex items-center gap-1.5 text-xs font-medium ${ligado ? 'text-emerald-600' : 'text-red-600'}`}>
+          <h1 className="font-display text-xl font-semibold tracking-tight text-stone-400">/ Cozinha</h1>
+          <span
+            className={`flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${
+              ligado ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-red-50 text-red-700 dark:bg-red-950 dark:text-red-300'
+            }`}
+          >
             <span className={`h-2 w-2 rounded-full ${ligado ? 'animate-pulse bg-emerald-500' : 'bg-red-500'}`} />
             {ligado ? 'Ao vivo' : 'Sem ligação'}
           </span>
@@ -171,16 +201,21 @@ export default function Cozinha() {
           let lista = pedidos.filter((p) => p.estado === coluna.valor);
           if (coluna.valor === 'entregue') lista = lista.slice(-MAX_ENTREGUES).reverse();
           return (
-            <section key={coluna.valor} className={`flex min-h-48 flex-col rounded-2xl border-t-4 bg-stone-100 dark:bg-stone-900/60 ${CORES_COLUNA[coluna.valor]}`}>
-              <h2 className="flex items-center justify-between px-3 py-2.5 font-bold">
-                {coluna.rotulo}
-                <span className="rounded-full bg-white px-2 py-0.5 text-sm tabular-nums dark:bg-stone-800">{lista.length}</span>
+            <section key={coluna.valor} className={`flex min-h-48 flex-col rounded-3xl ring-1 ${ESTILO[coluna.valor].coluna}`}>
+              <h2 className="flex items-center justify-between px-4 pb-2 pt-3.5 font-semibold">
+                <span className="flex items-center gap-2">
+                  <span aria-hidden>{ESTILO[coluna.valor].emoji}</span>
+                  {coluna.rotulo}
+                </span>
+                <span className={`min-w-7 rounded-full px-2 py-0.5 text-center text-sm font-bold tabular-nums shadow-sm ${ESTILO[coluna.valor].contador}`}>{lista.length}</span>
               </h2>
               <div className="flex flex-1 flex-col gap-2.5 px-2.5 pb-2.5">
                 {lista.map((p) => (
                   <CartaoPedido key={p.id} pedido={p} novo={novos.has(p.id)} agora={agora} aoMudar={mudarEstado} />
                 ))}
-                {lista.length === 0 && <p className="py-6 text-center text-sm text-stone-400">Nada por aqui</p>}
+                {lista.length === 0 && (
+                  <p className="my-2 rounded-2xl border-2 border-dashed border-stone-200 py-8 text-center text-sm text-stone-400 dark:border-stone-800">Nada por aqui</p>
+                )}
               </div>
             </section>
           );
@@ -205,22 +240,33 @@ function CartaoPedido({ pedido: p, novo, agora, aoMudar }: { pedido: Pedido; nov
   const seguinte = ESTADOS[i + 1];
   const anterior = ESTADOS[i - 1];
   const minutos = (agora - new Date(p.criadoEm).getTime()) / 60000;
-  const atrasado = p.estado !== 'entregue' && p.estado !== 'pronto' && minutos > 20;
+  const aCorrer = p.estado !== 'entregue' && p.estado !== 'pronto';
+  const atrasado = aCorrer && minutos > 20;
+  const demorado = aCorrer && minutos > 10;
+  const tempo = atrasado
+    ? 'bg-red-100 text-red-700 dark:bg-red-950 dark:text-red-300'
+    : demorado
+      ? 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-200'
+      : 'bg-stone-100 text-stone-600 dark:bg-stone-800 dark:text-stone-300';
 
   return (
     <article
-      className={`cartao p-3 ${novo ? 'animar-entrada ring-4 ring-amber-400' : ''} ${atrasado ? 'border-red-400 dark:border-red-700' : ''} ${
+      className={`cartao relative overflow-hidden p-3.5 pl-5 transition ${novo ? 'animar-entrada ring-4 ring-amber-400' : ''} ${atrasado ? 'ring-2 ring-red-400 dark:ring-red-700' : ''} ${
         p.estado === 'entregue' ? 'opacity-60' : ''
       }`}
     >
-      <div className="flex items-baseline justify-between gap-2">
-        <span className="text-2xl font-black">Mesa {p.mesa.numero}</span>
-        <span className="text-xs text-stone-500">#{p.id}</span>
+      <span className={`absolute inset-y-0 left-0 w-1.5 ${atrasado ? 'bg-red-500' : ESTILO[p.estado].barra}`} aria-hidden />
+      <div className="flex items-start justify-between gap-2">
+        <span className="font-display text-2xl font-semibold tracking-tight">Mesa {p.mesa.numero}</span>
+        <span className="mt-1 text-xs tabular-nums text-stone-400">#{p.id}</span>
       </div>
-      <p className={`text-xs ${atrasado ? 'font-bold text-red-600' : 'text-stone-500'}`}>
-        {formatarHora(p.criadoEm)} · {haQuantoTempo(p.criadoEm, agora)}
-        {novo && <span className="ml-2 rounded bg-amber-400 px-1.5 font-bold text-amber-950">NOVO</span>}
-        {p.pagoEm && <span className="ml-2 rounded bg-emerald-100 px-1.5 font-bold text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-200">💳 PAGO</span>}
+      <p className="mt-1 flex flex-wrap items-center gap-1.5 text-xs">
+        <span className={`rounded-full px-2 py-0.5 font-semibold tabular-nums ${tempo}`}>
+          {atrasado && '⏰ '}
+          {formatarHora(p.criadoEm)} · {haQuantoTempo(p.criadoEm, agora)}
+        </span>
+        {novo && <span className="rounded-full bg-amber-400 px-2 py-0.5 font-bold text-amber-950">NOVO</span>}
+        {p.pagoEm && <span className="rounded-full bg-emerald-100 px-2 py-0.5 font-bold text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-200">PAGO</span>}
       </p>
 
       <ul className="my-2.5 space-y-1">
@@ -243,7 +289,10 @@ function CartaoPedido({ pedido: p, novo, agora, aoMudar }: { pedido: Pedido; nov
           </button>
         )}
         {seguinte ? (
-          <button onClick={() => aoMudar(p, seguinte.valor)} className="botao-primario flex-1">
+          <button
+            onClick={() => aoMudar(p, seguinte.valor)}
+            className={`botao flex-1 bg-linear-to-b text-white shadow-sm ring-1 ring-inset ring-white/15 hover:brightness-110 active:scale-[0.98] ${ESTILO[seguinte.valor].botao}`}
+          >
             {seguinte.acao} →
           </button>
         ) : (

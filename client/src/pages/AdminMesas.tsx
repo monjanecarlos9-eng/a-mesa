@@ -32,7 +32,7 @@ export default function AdminMesas() {
   useEffect(() => {
     localStorage.setItem(CHAVE_BASE, base);
     let cancelado = false;
-    Promise.all(mesas.map(async (m) => [m.id, await QRCode.toDataURL(urlMesa(m), { width: 600, margin: 1, color: { dark: '#3b1a10' } })] as const)).then(
+    Promise.all(mesas.map(async (m) => [m.id, await QRCode.toDataURL(urlMesa(m), { width: 600, margin: 1, color: { dark: '#1b3256' } })] as const)).then(
       (pares) => !cancelado && setQrs(Object.fromEntries(pares)),
     );
     return () => {

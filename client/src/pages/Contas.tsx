@@ -71,11 +71,16 @@ export default function Contas() {
   return (
     <div className="flex min-h-screen flex-col">
       {avisos}
-      <header className="border-b border-stone-200 bg-white dark:border-stone-800 dark:bg-stone-900">
+      <header className="border-b border-stone-200/80 bg-white/90 backdrop-blur-md dark:border-stone-800 dark:bg-stone-900/90">
+        <div className="fundo-marca h-1" aria-hidden />
         <div className="flex flex-wrap items-center gap-3 px-4 py-3">
           <Logo pequeno />
-          <h1 className="font-display text-xl font-semibold text-stone-500">· Contas</h1>
-          <span className={`flex items-center gap-1.5 text-xs font-medium ${ligado ? 'text-emerald-600' : 'text-red-600'}`}>
+          <h1 className="font-display text-xl font-semibold tracking-tight text-stone-400">/ Contas</h1>
+          <span
+            className={`flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${
+              ligado ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-red-50 text-red-700 dark:bg-red-950 dark:text-red-300'
+            }`}
+          >
             <span className={`h-2 w-2 rounded-full ${ligado ? 'animate-pulse bg-emerald-500' : 'bg-red-500'}`} />
             {ligado ? 'Ao vivo' : 'Sem ligação'}
           </span>
@@ -102,7 +107,7 @@ export default function Contas() {
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6">
+      <main className="animar-pagina mx-auto w-full max-w-6xl flex-1 px-4 py-8">
         <div className="mb-6 grid gap-3 sm:grid-cols-3">
           <Resumo rotulo="Mesas com conta aberta" valor={String(contas?.length ?? '–')} />
           <Resumo rotulo="Pediram a conta" valor={String(pedidas)} destaque={pedidas > 0} />

@@ -105,7 +105,7 @@ export default function EstadoPedido() {
                 <ol className="mt-5 grid grid-cols-4 gap-1.5" aria-label="Progresso">
                   {ESTADOS.map((e, i) => (
                     <li key={e.valor} className="text-center">
-                      <div className={`h-2 rounded-full transition-colors duration-500 ${i <= atual ? e.cor : 'bg-stone-200 dark:bg-stone-800'}`} />
+                      <div className={`h-2 rounded-full transition-colors duration-500 ${i <= atual ? e.cor : 'bg-stone-200 dark:bg-stone-800'} ${i === atual && p.estado !== 'entregue' ? 'animate-pulse' : ''}`} />
                       <span className={`mt-1.5 block text-[11px] sm:text-xs ${i === atual ? 'font-bold' : 'text-stone-500'}`}>{t(`estado_${e.valor}` as ChaveTexto)}</span>
                     </li>
                   ))}

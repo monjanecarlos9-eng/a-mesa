@@ -276,7 +276,7 @@ export default function MenuMesa({ convidado = false }: { convidado?: boolean })
                   <button
                     disabled={!p.disponivel}
                     onClick={() => setPratoAberto(p)}
-                    className="cartao flex w-full items-stretch gap-3 overflow-hidden p-0 text-left transition duration-200 hover:-translate-y-0.5 hover:border-azulejo-300 hover:shadow-[0_14px_34px_-18px_rgb(15_33_66/0.35)] disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-55"
+                    className="group cartao flex w-full items-stretch gap-3 overflow-hidden p-0 text-left transition duration-200 hover:-translate-y-0.5 hover:border-azulejo-300 hover:shadow-[0_14px_34px_-18px_rgb(15_33_66/0.35)] disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-55"
                   >
                     <div className="min-w-0 flex-1 p-3.5">
                       <div className="flex items-start gap-2">
@@ -296,7 +296,7 @@ export default function MenuMesa({ convidado = false }: { convidado?: boolean })
                     <div className="relative w-28 shrink-0 sm:w-36">
                       <ImagemPrato url={p.imagemUrl} nome={p.nome} className="h-full min-h-28 w-full" />
                       {p.disponivel && !convidado && (
-                        <span className="absolute bottom-2 right-2 flex h-8 w-8 items-center justify-center rounded-full bg-white text-xl font-bold text-azulejo-700 shadow dark:bg-stone-900">
+                        <span className="absolute bottom-2 right-2 flex h-9 w-9 items-center justify-center rounded-full bg-linear-to-b from-azulejo-500 to-azulejo-700 text-xl font-semibold text-white shadow-lg shadow-azulejo-900/30 ring-2 ring-white transition group-hover:scale-110 dark:ring-stone-900">
                           +
                         </span>
                       )}
